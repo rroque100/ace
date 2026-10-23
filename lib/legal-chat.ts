@@ -8,6 +8,7 @@ import { caseContextSchema, caseContextPrompt, caseSearchQuery, caseEvidenceInst
 import { CORPUS_ANSWER_TYPES, corpusSourceKind, corpusOwnArticle } from "./official-corpus";
 import { getOpenAIClient, legalAnswerModel } from "./openai-server";
 import { checkCitationFaithfulness } from "./citation-faithfulness";
+import { isChatLawAllowed } from "./chat-law-scope";
 import { type SearchFilters, rerankWithModel, searchTextRecords } from "./pinecone";
 import {
   assessProcedureSourceCoverage,
@@ -281,8 +282,9 @@ function sourceSupportsProcess(source: LegalSource, processType?: string | null)
   return supportsAlias || supportsAnchor || Boolean(supportsRequirementRule) || supportsMatrixRequirement;
 }
 
-function filterAnswerSources(sources: LegalSource[]) {
-  return sources.filter((source) => answerDocumentTypes.has(source.documentType));
+// Exportada para poder probar el alcance de leyes del chat sin montar el pipeline.
+export function filterAnswerSources(sources: LegalSource[]) {
+  return sources.filter((source) => answerDocumentTypes.has(source.documentType) && isChatLawAllowed(source));
 }
 
 function selectHierarchicalAnswerSources(candidates: LegalSource[], topK: number) {
@@ -1668,7 +1670,9 @@ async function prepareLegalAnswer(
     4,
   );
   const selected = selectHierarchicalAnswerSources([...candidateSources, ...scopedForSelection], 8);
-  const originals = searchResult.sources.filter((source) => source.requestedOriginal).slice(0, 3);
+  // Un original pedido por nombre se salta el filtro de tipos, pero no el alcance
+  // de leyes del chat: pedir la Ley 27444 no la convierte en fundamento.
+  const originals = searchResult.sources.filter((source) => source.requestedOriginal && isChatLawAllowed(source)).slice(0, 3);
   const sources = [...originals, ...selected.filter((source) => !originals.some((original) => original.chunkId === source.chunkId))].slice(0, 8);
   const assessment = assessSources(sources, {
     processType: requestedProcessType,
