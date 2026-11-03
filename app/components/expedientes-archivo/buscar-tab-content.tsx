@@ -71,6 +71,7 @@ import {
   expStatusClass,
 } from "./estilos";
 import { cn } from "@/lib/utils";
+import { S } from "./buscar-tab-content-estilos";
 
 const STATUS_PILLS: { id: StatusFilter; label: string }[] = [
   { id: "todos", label: "Todos" },
@@ -269,7 +270,7 @@ export function BuscarTabContent({
 
       <form
         onSubmit={runSearch}
-        className="expSearchBar mb-4 flex items-center gap-3 rounded-exp border border-exp-line bg-exp-line-soft p-3.5 transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)] focus-within:border-exp-brand focus-within:bg-exp-panel focus-within:shadow-[0_0_0_3px_rgba(15,118,110,0.10)]"
+        className={cn(S.expSearchBar, "mb-4 flex items-center gap-3 rounded-exp border border-exp-line bg-exp-line-soft p-3.5 transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)] focus-within:border-exp-brand focus-within:bg-exp-panel focus-within:shadow-[0_0_0_3px_rgba(15,118,110,0.10)]")}
       >
         <Search size={18} className="inline-flex shrink-0 items-center gap-1 text-exp-muted" />
         <input
@@ -607,7 +608,7 @@ export function BuscarTabContent({
       ) : null}
 
       {displayStats.total > 0 ? (
-        <div className={cn("expStats", EXP_STATS)} aria-label="Resumen del archivo">
+        <div className={cn(S.expStats, EXP_STATS)} aria-label="Resumen del archivo">
           <div className={expStatCardClass("statBrand")}>
             <div className={EXP_STAT_HEADER}>
               <span className="text-[11px] font-bold uppercase tracking-[0.5px] text-exp-muted">Total</span>
@@ -665,7 +666,7 @@ export function BuscarTabContent({
 
       {expedientes.length > 0 ? (
         <>
-          <div className="expListHeader mb-3.5 flex flex-wrap items-center gap-2.5 rounded-exp border border-exp-line bg-exp-panel p-2.5">
+          <div className={cn(S.expListHeader, "mb-3.5 flex flex-wrap items-center gap-2.5 rounded-exp border border-exp-line bg-exp-panel p-2.5")}>
             <input
               type="search"
               placeholder="Filtra la lista por título, materia u oficina…"

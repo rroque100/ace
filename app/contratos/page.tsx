@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ScanSearch } from "lucide-react";
 import { AppShell } from "../components/app-shell";
 import { ContratosWorkspace } from "../components/contratos-workspace";
+import { C } from "@/app/components/estilos-comunes";
 
 export default function ContratosPage() {
   return (
     <AppShell
       active="contratos"
       action={
-        <Link className="secondaryButton" href="/analizar">
+        <Link className={C.secondaryButton} href="/analizar">
           <ScanSearch size={17} />
           Analizar documento
         </Link>
@@ -16,7 +17,7 @@ export default function ContratosPage() {
       eyebrow="Asistente"
       title="Generación de contratos"
     >
-      <section className="singleWorkspace">
+      <section className={C.singleWorkspace}>
         <ContratosWorkspace />
       </section>
     </AppShell>

@@ -3,6 +3,7 @@
 import { Plus, Trash2 } from "lucide-react";
 import { cuantiaDeProveedores, leerProveedores, type ProveedorConsultado } from "@/lib/anexo1-interaccion";
 import { PROV_QUITAR, PROV_TABLA, PROV_VACIA } from "./tabla-editor-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 /**
  * Tabla de proveedores consultados del Anexo N° 1 (Art. 49).
@@ -129,7 +130,7 @@ export function ProveedoresConsultadosEditor({
 
       {!readOnly ? (
         <button
-          className="secondaryButton compactButton"
+          className={C.compactButton_secondaryButton}
           // La fila nueva llega con el pedido del requerimiento puesto: es el
           // documento con el que se consulta en la práctica. Queda editable —
           // se puede haber consultado con otro.

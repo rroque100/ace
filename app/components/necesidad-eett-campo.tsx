@@ -3,6 +3,8 @@
 import { FileText, Loader, UploadCloud } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ParrafoDocx } from "@/lib/docx-a-bloques";
+import { S } from "./necesidad-eett-campo-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 /**
  * Campo «Términos de referencia / Especificaciones técnicas» (sección 3.4).
@@ -59,9 +61,9 @@ export function NecesidadEettCampo({
   const activo = docs.find((d) => d.id === verId) ?? null;
 
   return (
-    <div className="eettCampo">
+    <div className={S.eettCampo}>
       {readOnly ? null : (
-        <div className="eettCampoBarra">
+        <div className={S.eettCampoBarra}>
           <select
             aria-label="Tipo de documento"
             onChange={(e) => setTipo(e.target.value as "eett" | "tdr")}
@@ -70,8 +72,8 @@ export function NecesidadEettCampo({
             <option value="tdr">TDR — Términos de Referencia (servicios)</option>
             <option value="eett">EETT — Especificaciones Técnicas (bienes)</option>
           </select>
-          <label className="secondaryButton compactButton eettCampoSubir">
-            {subiendo ? <Loader className="spinIcon" size={14} /> : <UploadCloud size={14} />}
+          <label className={S.compactButton_eettCampoSubir_secondaryButton}>
+            {subiendo ? <Loader className={C.spinIcon} size={14} /> : <UploadCloud size={14} />}
             {subiendo ? "Subiendo…" : `Adjuntar ${tipo === "eett" ? "EETT" : "TDR"}`}
             <input
               accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -86,28 +88,28 @@ export function NecesidadEettCampo({
               type="file"
             />
           </label>
-          <span className="eettCampoFormatos">PDF o Word (.docx)</span>
+          <span className={S.eettCampoFormatos}>PDF o Word (.docx)</span>
         </div>
       )}
 
       {docs.length === 0 ? (
-        <p className="eettCampoVacio">
+        <p className={S.eettCampoVacio}>
           Sin documento adjunto. El EETT/TDR se redacta en Word o PDF y se adjunta aquí.
         </p>
       ) : (
         <>
-          <ul className="eettCampoLista">
+          <ul className={S.eettCampoLista}>
             {docs.map((d) => (
               <li key={d.id}>
                 <button
                   aria-current={d.id === verId ? "true" : undefined}
-                  className="eettCampoDoc"
+                  className={S.eettCampoDoc}
                   onClick={() => setVerId(d.id)}
                   type="button"
                 >
                   <FileText size={14} aria-hidden /> {d.file_name}
                 </button>
-                <button className="eettCampoRevisar" onClick={() => onAbrir(d.id)} type="button">
+                <button className={S.eettCampoRevisar} onClick={() => onAbrir(d.id)} type="button">
                   Revisar y trasladar
                 </button>
               </li>
@@ -159,7 +161,7 @@ function VistaPrevia({
 
   if (!esDocx) {
     return (
-      <div className="eettCampoPreview">
+      <div className={S.eettCampoPreview}>
         <iframe
           src={`/api/necesidades/${necesidadId}/eett-tdr/${docId}/pdf`}
           title={`Vista previa de ${fileName}`}
@@ -171,15 +173,15 @@ function VistaPrevia({
   if (error) return <p className="formError">{error}</p>;
   if (!parrafos) {
     return (
-      <p className="eettCampoCargando">
-        <Loader className="spinIcon" size={14} /> Leyendo el documento…
+      <p className={S.eettCampoCargando}>
+        <Loader className={C.spinIcon} size={14} /> Leyendo el documento…
       </p>
     );
   }
 
   return (
-    <div className="eettCampoPreview eettCampoPreviewDocx">
-      <div className="hojaInforme">
+    <div className={S.eettCampoPreview_eettCampoPreviewDocx}>
+      <div className={C.hojaInforme}>
         {parrafos.map((p, i) => (
           <ParrafoVista key={i} parrafo={p} />
         ))}
@@ -202,11 +204,11 @@ function ParrafoVista({ parrafo }: { parrafo: ParrafoDocx }) {
   // Un párrafo sin texto es un espacio de la maqueta: se conserva con altura
   // fija para no comerse la separación.
   if (parrafo.fragmentos.length === 0) {
-    return <p className="hojaParrafo hojaParrafoVacio" />;
+    return <p className={C.hojaParrafo_hojaParrafoVacio} />;
   }
 
   return (
-    <p className="hojaParrafo" style={{ textAlign }}>
+    <p className={C.hojaParrafo} style={{ textAlign }}>
       {parrafo.fragmentos.map((f, i) => {
         let nodo: React.ReactNode = f.texto;
         if (f.subrayado) nodo = <u key={`u${i}`}>{nodo}</u>;

@@ -3,6 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { S } from "./slide-over-shell-estilos";
 
 /**
  * Envoltura común de los paneles deslizantes del archivo, sobre la primitiva
@@ -23,6 +24,15 @@ import { cn } from "@/lib/utils";
  * migrado y le sigue pasando `modificador="expSlideOver-modal"` como texto —
  * cambiar ese contrato aquí lo habría roto sin tocarlo.
  */
+const PANEL_LATERAL = "h-screen bg-exp-panel shadow-[-16px_0_48px_rgba(15,23,42,0.20)] flex flex-col animate-exp-slide-in-right max-[768px]:w-screen";
+const CLASES_PANEL: Record<string, string> = {
+  expSlideOver: "w-[min(720px,92vw)] " + PANEL_LATERAL,
+  expChatPanel: "w-[min(420px,92vw)] " + PANEL_LATERAL,
+};
+const MODIFICADORES: Record<string, string> = {
+  "expSlideOver-modal": "w-[min(560px,92vw)]! max-[768px]:w-screen! h-auto! max-h-[86vh] self-center m-auto rounded-exp-lg animate-exp-pop-in!",
+};
+
 export function ExpSlideOver({
   titulo,
   subtitulo,
@@ -54,7 +64,7 @@ export function ExpSlideOver({
       <Dialog.Portal>
         <Dialog.Overlay className="tw fixed inset-0 z-[100] flex animate-exp-fade-in justify-end bg-[rgba(15,23,42,0.5)] backdrop-blur-[3px]" />
         <Dialog.Content
-          className={cn("tw", clasePanel, "expSlideOverPortal", modificador)}
+          className={cn("tw", CLASES_PANEL[clasePanel] ?? clasePanel, S.expSlideOverPortal, modificador && (MODIFICADORES[modificador] ?? modificador))}
         >
           <div className="flex items-center justify-between gap-3 border-b border-exp-line bg-exp-panel px-5 py-[18px]">
             <div>

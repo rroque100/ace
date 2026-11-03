@@ -17,6 +17,7 @@ import { ExamQuestionTools } from "./exam-question-tools";
 import type { PublicExam, ExamResult } from "@/lib/exam-policy";
 import { remainingSeconds } from "@/lib/exam-policy";
 import { S } from "./exam-workspace-estilos";
+import { C } from "@/app/components/estilos-comunes";
 import { cn } from "@/lib/utils";
 type Dashboard = {
   available: Array<{
@@ -452,7 +453,7 @@ export function ExamWorkspace({
     answer = exam?.answers.find((x) => x.question_id === q?.id),
     answered = exam?.answers.filter((x) => x.option).length ?? 0;
   return (
-    <div className="tw examWorkspace mx-auto max-w-7xl space-y-6 pb-8 text-ink">
+    <div className={cn("tw", S.examWorkspace, "mx-auto max-w-7xl space-y-6 pb-8 text-ink")}>
       <div className={S.examWelcome}>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-brand-dark">
@@ -465,12 +466,12 @@ export function ExamWorkspace({
         </div>
         <div className={S.examWelcomeActions}>
           {!exam && (
-            <a className="secondaryButton" href="#exam-custom">
+            <a className={C.secondaryButton} href="#exam-custom">
               Preparar práctica
             </a>
           )}
           {isAdmin && (
-            <Link className="secondaryButton" href="/simulador/banco">
+            <Link className={C.secondaryButton} href="/simulador/banco">
               Gestionar preguntas
             </Link>
           )}
@@ -499,14 +500,14 @@ export function ExamWorkspace({
           {pending && (
             <div className="mt-2 flex flex-wrap gap-2">
               <button
-                className="secondaryButton"
+                className={C.secondaryButton}
                 disabled={busy}
                 onClick={() => void save(pending)}
               >
                 Reintentar guardado
               </button>
               <button
-                className="secondaryButton"
+                className={C.secondaryButton}
                 disabled={busy}
                 onClick={() => void refreshAttempt()}
               >
@@ -524,7 +525,7 @@ export function ExamWorkspace({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               disabled={busy || Boolean(pending)}
-              className="secondaryButton"
+              className={C.secondaryButton}
               onClick={() => {
                 setExam(null);
                 const u = new URL(location.href);
@@ -744,7 +745,7 @@ export function ExamWorkspace({
                         </blockquote>
                         <div className="flex flex-wrap gap-2">
                           <a
-                            className="secondaryButton"
+                            className={C.secondaryButton}
                             href={`/api/exams/documents/${s.documentId}?attemptId=${a.id}#page=${s.pageStart}`}
                             target="_blank"
                             rel="noreferrer"
@@ -753,7 +754,7 @@ export function ExamWorkspace({
                           </a>
                           {centerEnabled && (
                             <Link
-                              className="secondaryButton"
+                              className={C.secondaryButton}
                               href={`/normas?documentId=${s.documentId}`}
                             >
                               Ver en Normativa
@@ -761,7 +762,7 @@ export function ExamWorkspace({
                           )}
                           {centerEnabled && (
                             <button
-                              className="secondaryButton"
+                              className={C.secondaryButton}
                               disabled={busy}
                               onClick={() =>
                                 void askSource(
@@ -781,7 +782,7 @@ export function ExamWorkspace({
                 )}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <button
-                    className="secondaryButton"
+                    className={C.secondaryButton}
                     disabled={busy || Boolean(pending) || index === 0}
                     onClick={() => jump(index - 1)}
                   >
@@ -789,7 +790,7 @@ export function ExamWorkspace({
                   </button>
                   {a.state === "active" && (
                     <button
-                      className="secondaryButton"
+                      className={C.secondaryButton}
                       disabled={busy || Boolean(pending)}
                       onClick={() =>
                         void save({
@@ -803,7 +804,7 @@ export function ExamWorkspace({
                     </button>
                   )}
                   <button
-                    className="primaryButton"
+                    className={C.primaryButton}
                     disabled={
                       busy ||
                       Boolean(pending) ||
@@ -830,7 +831,7 @@ export function ExamWorkspace({
                   <summary className="cursor-pointer text-sm font-medium">
                     Navegar por preguntas
                   </summary>
-                  <div className={cn(S.examQuestionGrid, "mt-3", "grid", "grid-cols-5", "gap-2")}>
+                  <div className={cn(S.examQuestionGrid, "mt-3 grid grid-cols-5 gap-2")}>
                     {a.questions.map((item, n) => {
                       const ans = exam.answers.find(
                         (x) => x.question_id === item.id,
@@ -854,14 +855,14 @@ export function ExamWorkspace({
                 {a.state === "active" && (
                   <div className="mt-5 space-y-2">
                     <button
-                      className="primaryButton w-full"
+                      className={cn(C.primaryButton, "w-full")}
                       disabled={busy || Boolean(pending)}
                       onClick={() => setConfirmation("submit")}
                     >
                       Terminar y ver resultado
                     </button>
                     <button
-                      className="secondaryButton w-full"
+                      className={cn(C.secondaryButton, "w-full")}
                       disabled={busy || Boolean(pending)}
                       onClick={() => setConfirmation("cancel")}
                     >
@@ -895,7 +896,7 @@ export function ExamWorkspace({
                 </div>
                 <button
                   disabled={busy}
-                  className="primaryButton"
+                  className={C.primaryButton}
                   onClick={() => void open(dash.active!.id)}
                 >
                   Continuar intento
@@ -907,7 +908,7 @@ export function ExamWorkspace({
               className="grid gap-3 sm:grid-cols-3"
             >
               <button
-                className={cn(S.examMode, "rounded-xl", "border", "border-line", "bg-panel", "p-5", "text-left")}
+                className={cn(S.examMode, "rounded-xl border border-line bg-panel p-5 text-left")}
                 disabled={busy}
                 onClick={() => studyTopic("")}
               >
@@ -917,7 +918,7 @@ export function ExamWorkspace({
                 </span>
               </button>
               <a
-                className={cn(S.examMode, "rounded-xl", "border", "border-line", "bg-panel", "p-5", "text-left")}
+                className={cn(S.examMode, "rounded-xl border border-line bg-panel p-5 text-left")}
                 href="#oece-preparation-title"
               >
                 <strong>Rendir simulacro</strong>
@@ -926,7 +927,7 @@ export function ExamWorkspace({
                 </span>
               </a>
               <a
-                className={cn(S.examMode, "rounded-xl", "border", "border-line", "bg-panel", "p-5", "text-left")}
+                className={cn(S.examMode, "rounded-xl border border-line bg-panel p-5 text-left")}
                 href="#exam-review"
               >
                 <strong>Repasar errores</strong>
@@ -1108,7 +1109,7 @@ export function ExamWorkspace({
                   </p>
                 )}
                 <button
-                  className="primaryButton mt-5"
+                  className={cn(C.primaryButton, "mt-5")}
                   disabled={
                     busy ||
                     Boolean(dash.active) ||
@@ -1150,7 +1151,7 @@ export function ExamWorkspace({
                 </p>
               </aside>
             </section>
-            <section id="exam-history" className="examHistory">
+            <section id="exam-history" className={C.examHistory}>
               <h2 className="text-xl font-semibold">Mis intentos</h2>
               <p className="mt-1 text-sm text-muted">
                 Últimos 20 intentos. Las revisiones de borradores se identifican
@@ -1187,7 +1188,7 @@ export function ExamWorkspace({
                         </p>
                       </div>
                       <button
-                        className="secondaryButton"
+                        className={C.secondaryButton}
                         disabled={busy}
                         onClick={() => void open(h.id)}
                       >
@@ -1221,14 +1222,14 @@ export function ExamWorkspace({
           <div className="flex flex-wrap justify-end gap-3">
             <button
               disabled={busy}
-              className="secondaryButton"
+              className={C.secondaryButton}
               onClick={() => setConfirmation(null)}
             >
               Volver
             </button>
             <button
               disabled={busy}
-              className="primaryButton"
+              className={C.primaryButton}
               onClick={() => void finish()}
             >
               {busy

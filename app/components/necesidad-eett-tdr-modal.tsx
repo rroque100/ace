@@ -17,6 +17,7 @@ import type { Necesidad } from "@/lib/necesidades";
 import { numeroDesdeTexto, TrasladoPanel, type GrupoTraslado } from "./necesidad-traslado-panel";
 import { Button, IconButton } from "./ui/button";
 import { Alert } from "./ui/alert";
+import { C } from "@/app/components/estilos-comunes";
 
 // Modal de revisión del EETT/TDR: visor del PDF subido a un lado y, al otro, la
 // PROPUESTA generada por IA (conforme al modelo OECE del proceso) + la REVISIÓN
@@ -723,10 +724,10 @@ export function EettTdrModal({
                     </span>
                   </div>
                   <div style={{ display: "flex", gap: 8 }}>
-                    <button className="primaryButton compactButton" type="button" onClick={() => void guardar()}>
+                    <button className={C.compactButton_primaryButton} type="button" onClick={() => void guardar()}>
                       Reemplazar 3.4
                     </button>
-                    <button className="secondaryButton compactButton" type="button" onClick={() => setConfirmandoGuardar(false)}>
+                    <button className={C.compactButton_secondaryButton} type="button" onClick={() => setConfirmandoGuardar(false)}>
                       Cancelar
                     </button>
                   </div>
@@ -929,7 +930,7 @@ export function EettTdrModal({
                               </span>
                               <button
                                 type="button"
-                                className="copilotoLink"
+                                className={C.copilotoLink}
                                 onClick={() => {
                                   navigator.clipboard?.writeText(h.propuesta);
                                   setCopiado(i);

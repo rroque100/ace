@@ -223,7 +223,7 @@ export function Sidebar({
         id="workspace-menu"
         role={mobileOpen ? "dialog" : undefined}
         aria-modal={mobileOpen ? true : undefined}
-        className={`aceSidebar group/sidebar fixed inset-y-0 left-0 z-[60] flex w-[min(304px,88vw)] flex-col overflow-hidden border-r border-white/10 bg-[#102a36] text-slate-200 shadow-2xl transition-transform duration-200 motion-reduce:transition-none lg:sticky lg:top-0 lg:z-30 lg:h-dvh lg:w-auto lg:translate-x-0 lg:shadow-none group-has-[.normFocusReading]/workspace:hidden ${mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full lg:visible"}`}
+        className={`aceSidebar group/sidebar fixed inset-y-0 left-0 z-[60] flex w-[min(304px,88vw)] flex-col overflow-hidden border-r border-white/10 bg-[#102a36] text-slate-200 shadow-2xl transition-transform duration-200 motion-reduce:transition-none lg:sticky lg:top-0 lg:z-30 lg:h-dvh lg:w-auto lg:translate-x-0 lg:shadow-none group-has-[.normFocusReading]/workspace:hidden ${mobileOpen ? "translate-x-0" : "invisible -translate-x-full lg:visible"}`}
         aria-label="Navegación principal"
         data-collapsed={collapsed}
       >

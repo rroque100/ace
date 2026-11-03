@@ -8,6 +8,9 @@ import {
 } from "@/lib/exam-curriculum";
 import { reviewPriority } from "@/lib/exam-learning-policy";
 import type { ExamPreparation } from "@/lib/exam-preparation";
+import { S } from "./exam-preparation-estilos";
+import { C } from "@/app/components/estilos-comunes";
+import { cn } from "@/lib/utils";
 export function ExamPreparationPanel({
   onStart,
   busy,
@@ -59,7 +62,7 @@ export function ExamPreparationPanel({
     drafts = data.coverage.reduce((n, c) => n + c.drafts, 0);
   return (
     <section
-      className="examPreparation space-y-4"
+      className={cn(S.examPreparation, "space-y-4")}
       aria-labelledby="oece-preparation-title"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -79,7 +82,7 @@ export function ExamPreparationPanel({
           </p>
         </div>
         <a
-          className="secondaryButton"
+          className={C.secondaryButton}
           target="_blank"
           rel="noreferrer"
           href={CURRICULUM_SOURCE}
@@ -87,7 +90,7 @@ export function ExamPreparationPanel({
           Ver temario oficial
         </a>
       </div>
-      <div className="examCoverage grid gap-3 sm:grid-cols-3">
+      <div className={cn(S.examCoverage, "grid gap-3 sm:grid-cols-3")}>
         {["1", "2", "3"].map((code) => {
           const rows = data.coverage.filter((c) => c.competency === code),
             required = rows.reduce((n, c) => n + c.quota, 0),
@@ -96,8 +99,8 @@ export function ExamPreparationPanel({
               0,
             );
           return (
-            <div key={code} className="examCoverageCard">
-              <p className="examCompetencyLabel">Competencia {code}</p>
+            <div key={code} className={S.examCoverageCard}>
+              <p className={S.examCompetencyLabel}>Competencia {code}</p>
               <p className="text-sm font-semibold">{COMPETENCIES[code]}</p>
               <p className="mt-2 text-2xl font-semibold tabular-nums text-brand-dark">
                 {covered}
@@ -116,27 +119,27 @@ export function ExamPreparationPanel({
           );
         })}
       </div>
-      <div className="examPreparationActions">
-        <span className="examStatus">
+      <div className={S.examPreparationActions}>
+        <span className={S.examStatus}>
           {missing.length ? "En preparación" : "Disponible"}
         </span>
         <button
           disabled={busy || data.coverage.length !== 30 || missing.length > 0}
-          className="primaryButton"
+          className={C.primaryButton}
           onClick={() => onStart("oece")}
         >
           Iniciar simulacro de preparación OECE
         </button>
         <button
           disabled={busy}
-          className="secondaryButton"
+          className={C.secondaryButton}
           onClick={() => onStart("review")}
         >
           Repasar mis errores
         </button>
       </div>
       {missing.length > 0 && (
-        <details className="examDisclosure">
+        <details className={C.examDisclosure}>
           <summary>
             ¿Qué falta para comenzar? ·{" "}
             {missing.reduce(
@@ -160,7 +163,7 @@ export function ExamPreparationPanel({
                 </span>
                 {isAdmin && (
                   <Link
-                    className="secondaryButton"
+                    className={C.secondaryButton}
                     href={"/simulador/banco?subcompetency=" + c.code}
                   >
                     Revisar pendientes
@@ -176,7 +179,7 @@ export function ExamPreparationPanel({
           ? `En preparación: faltan preguntas revisadas en ${missing.length} subcompetencias. No se completan cupos con repeticiones.`
           : "Las treinta cuotas están cubiertas con preguntas revisadas y fuentes actuales."}
       </p>
-      <details className="examDisclosure">
+      <details className={C.examDisclosure}>
         <summary className="cursor-pointer text-sm font-semibold">
           Cobertura y pendientes por subcompetencia
         </summary>
@@ -202,7 +205,7 @@ export function ExamPreparationPanel({
           ))}
         </ul>
         {isAdmin && (
-          <Link className="secondaryButton mt-3" href="/simulador/banco">
+          <Link className={cn(C.secondaryButton, "mt-3")} href="/simulador/banco">
             Revisar el banco y sus fuentes
           </Link>
         )}
@@ -243,7 +246,7 @@ export function ExamPreparationPanel({
                   </span>
                 </span>
                 <button
-                  className="secondaryButton"
+                  className={C.secondaryButton}
                   disabled={busy || b.eligible !== 72}
                   onClick={() => onStart("balotario", b.id)}
                 >
@@ -263,7 +266,7 @@ export function ExamPreparationPanel({
                 <p className="mt-2 text-sm text-muted">
                   72 preguntas · 120 minutos
                 </p>
-                <span className="examStatus mt-3">
+                <span className={cn(S.examStatus, "mt-3")}>
                   En preparación · sin edición publicada
                 </span>
               </div>

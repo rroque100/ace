@@ -8,6 +8,7 @@ import { useAutoSave } from "./contrato-sie-autosave";
 import { useContratoValidation } from "./contrato-sie-validation";
 import { SectionBadge } from "./contrato-sie-section-badge";
 import { parseSoles } from "@/lib/parse-soles";
+import { C } from "@/app/components/estilos-comunes";
 
 type Bien = { paquete: string; descripcion: string; marca: string; unidad: string; cantidad: string; entrega: string; nroEntrega: number };
 
@@ -104,11 +105,11 @@ function BotonSubirPdf({
 }) {
   return (
     <label
-      className="secondaryButton"
+      className={C.secondaryButton}
       style={{ cursor: subiendo ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}
     >
       {subiendo === kind ? (
-        <LoaderCircle className="spinIcon" size={16} />
+        <LoaderCircle className={C.spinIcon} size={16} />
       ) : done ? (
         <CheckCircle2 size={16} style={{ color: "#059669" }} />
       ) : (
@@ -586,16 +587,16 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
   const labelStyle: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 4, fontSize: 12.5, fontWeight: 600 };
 
   return (
-    <div className="toolPanel">
-      <div className="toolPanelHeader">
+    <div className={C.toolPanel}>
+      <div className={C.toolPanelHeader}>
         <div>
-          <p className="eyebrow">Subasta Inversa Electrónica · Ley 32069 (2026)</p>
+          <p className={C.eyebrow}>Subasta Inversa Electrónica · Ley 32069 (2026)</p>
           <h2>Contrato SIE con proforma oficial</h2>
         </div>
         <Gavel size={22} />
       </div>
 
-      <div className="toolBody" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className={C.toolBody} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {/* Banner de borrador restaurado */}
         {showRestoreBanner ? (
           <div style={{
@@ -623,7 +624,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
 
         {cargandoDb ? (
           <div style={{ padding: 20, textAlign: "center", fontSize: 13, color: "var(--muted, #667)" }}>
-            <LoaderCircle className="spinIcon" size={20} /> Cargando contrato…
+            <LoaderCircle className={C.spinIcon} size={20} /> Cargando contrato…
           </div>
         ) : null}
 
@@ -900,7 +901,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
                 Cronograma de entrega
                 {formaPago === "PAGO A CUENTA" && nroPagos > 1 ? ` - ${nroPagos} armadas` : " - entrega unica"}
               </strong>
-              <button type="button" className="secondaryButton" style={{ fontSize: 12, padding: "3px 10px" }}
+              <button type="button" className={C.secondaryButton} style={{ fontSize: 12, padding: "3px 10px" }}
                 onClick={() => setBienes((r) => [...r, { paquete: String(r.length + 1), descripcion: "", marca: "", unidad: "", cantidad: "", entrega: "", nroEntrega: 1 }])}>
                 <Plus size={13} /> Agregar bien
               </button>
@@ -1011,7 +1012,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
           </div>
         </Section>
 
-        <div className="formActions">
+        <div className={C.formActions}>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flex: 1 }}>
             {/* Selector de formato */}
             <div style={{ display: "flex", border: "1px solid var(--line, #e2e4ea)", borderRadius: 6, overflow: "hidden" }}>
@@ -1019,7 +1020,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
               <button type="button" onClick={() => setFormato("pdf")} style={{ padding: "6px 12px", fontSize: 12, fontWeight: formato === "pdf" ? 700 : 400, background: formato === "pdf" ? "var(--brand, #0f766e)" : "transparent", color: formato === "pdf" ? "#fff" : "var(--text, #222)", border: 0, cursor: "pointer" }}>PDF</button>
             </div>
             {/* Guardar borrador (localStorage) */}
-            <button type="button" className="secondaryButton" disabled={guardando} onClick={async () => {
+            <button type="button" className={C.secondaryButton} disabled={guardando} onClick={async () => {
               setGuardando(true); setError("");
               try {
                 const entry = { data: { proceso, postor, bienes, entregas, monto, numeroContrato, inicioPlazo, viciosOcultosAnios, recepcionArea, conformidadArea, plazoConformidadDias, garantiaOverride, garantia, formaPago, nroPagos, institucionArbitral, ciudadFirma, fechaFirma, preciosItems, preciosTotalGeneral }, savedAt: Date.now() };
@@ -1030,22 +1031,22 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
               <Save size={15} /> {guardando ? "Guardando…" : "Guardar borrador"}
             </button>
             {/* Guardar en DB */}
-            <button type="button" className="secondaryButton" disabled={guardando} onClick={guardarEnDB}>
+            <button type="button" className={C.secondaryButton} disabled={guardando} onClick={guardarEnDB}>
               <Database size={15} /> {guardando ? "Guardando…" : dbId ? "Actualizar" : "Guardar en DB"}
             </button>
             {dbId ? (
-              <button type="button" className="secondaryButton" style={{ color: "#c0392b" }} disabled={guardando} onClick={eliminarDeDB}>
+              <button type="button" className={C.secondaryButton} style={{ color: "#c0392b" }} disabled={guardando} onClick={eliminarDeDB}>
                 <Trash2 size={15} /> Eliminar
               </button>
             ) : null}
           </div>
-          <button className="primaryButton" type="button" disabled={Boolean(subiendo)} onClick={validarYPrevisualizar}>
+          <button className={C.primaryButton} type="button" disabled={Boolean(subiendo)} onClick={validarYPrevisualizar}>
             <FileText size={18} /> Vista previa del contrato
           </button>
         </div>
 
-        {error ? <p className="formMessage errorText">{error}</p> : null}
-        {ok ? <p className="formMessage">{ok}</p> : null}
+        {error ? <p className={C.errorText_formMessage}>{error}</p> : null}
+        {ok ? <p className={C.formMessage}>{ok}</p> : null}
       </div>
 
       <VistaPreviaContrato

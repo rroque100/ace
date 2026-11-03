@@ -7,6 +7,8 @@ import { HITO_STATUS_META, type HitosMap, hitosDeFase, progresoDeFase } from "@/
 import { necesidadStatusLabel, necesidadStatusTono } from "@/lib/necesidad-workflow";
 import { cn } from "@/lib/utils";
 import { Badge, Button, buttonClasses } from "../ui";
+import { S } from "./panel-derivacion-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 type AvanceFase1 = {
   completados: number;
@@ -112,7 +114,7 @@ export const PanelDerivacion = memo(function PanelDerivacion({
     <section id="sec-derivacion" className="grid grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-[14px] border border-line bg-panel p-3.5 shadow-card">
       <div className="flex flex-wrap items-center gap-2 text-ink">
         <ArrowRightCircle size={17} />
-        <h3 className="panelTitle">Derivación a expediente</h3>
+        <h3 className={C.panelTitle}>Derivación a expediente</h3>
       </div>
       {processId ? (
         <>
@@ -120,7 +122,7 @@ export const PanelDerivacion = memo(function PanelDerivacion({
           {/* El avance REAL del expediente, sin tener que abrirlo: antes la
               necesidad solo decía "derivada" y no contaba nada de la Fase 1. */}
           {avanceFase1 ? (
-            <div className="fase1Avance">
+            <div className={S.fase1Avance}>
               <div className="h-1.5 overflow-hidden rounded-full bg-line [&>div]:h-full [&>div]:bg-success [&>div]:transition-[width] [&>div]:duration-200">
                 <div style={{ width: `${avanceFase1.porcentaje}%` }} />
               </div>

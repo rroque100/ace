@@ -44,6 +44,8 @@ import { unirTimeline, type EntradaTimeline } from "@/lib/timeline-expediente";
 import { useExpediente } from "./expediente-contexto";
 import { resumenDelExpediente, type HitosDelExpediente } from "@/lib/expediente-columnas";
 import { NotificationBanner } from "./fase-preparatoria/notification-banner";
+import { S } from "./process-detail-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 type Process = {
   /** Pasos de las tres fases: es de donde la ficha de resumen lee sus datos. */
@@ -180,16 +182,16 @@ function Row({
 }) {
   const vacio = value === null || value === undefined || String(value).trim() === "";
   return (
-    <div className="fichaRow" data-vacio={vacio ? "true" : undefined}>
-      <span className="fichaLabel">
+    <div className={S.fichaRow} data-vacio={vacio ? "true" : undefined}>
+      <span className={S.fichaLabel}>
         {label}
         {origen ? (
-          <span className="fichaOrigen" title={`Este dato lo registra el paso ${origen} de la Fase 1`}>
+          <span className={S.fichaOrigen} title={`Este dato lo registra el paso ${origen} de la Fase 1`}>
             {origen}
           </span>
         ) : null}
       </span>
-      <span className="fichaValue">{vacio ? "—" : String(value)}</span>
+      <span className={S.fichaValue}>{vacio ? "—" : String(value)}</span>
     </div>
   );
 }
@@ -674,12 +676,12 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
   }
 
   if (loading) {
-    return <p className="sideMuted">Cargando expediente…</p>;
+    return <p className={C.sideMuted}>Cargando expediente…</p>;
   }
 
   if (!process) {
     return (
-      <div className="emptyState">
+      <div className={C.emptyState}>
         <AlertTriangle size={20} />
         <p>{error || "Expediente no encontrado."}</p>
       </div>
@@ -839,7 +841,7 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
               </Select>
             </label>
           ) : (
-            <span className={`processStatus status-${process.status}`}>{processStatusLabel(process.status)}</span>
+            <span className={`${S.processStatus} status-${process.status}`}>{processStatusLabel(process.status)}</span>
           )}
           {permisos.manage ? (
             // Separado del selector de Estado con un borde y margen propios: son
@@ -867,9 +869,9 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
           la última acción del usuario. Se enseña el que haya, con prioridad al
           de carga: si el expediente no llegó, lo demás es consecuencia. */}
       {errorDelExpediente || error ? (
-        <p className="formMessage errorText">{errorDelExpediente || error}</p>
+        <p className={C.errorText_formMessage}>{errorDelExpediente || error}</p>
       ) : null}
-      {notice ? <p className="formMessage successText">{notice}</p> : null}
+      {notice ? <p className={C.formMessage_successText}>{notice}</p> : null}
 
       <GlobalProgress />
 
@@ -898,18 +900,18 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
             ningún paso y salían en "—" para siempre. Una ficha con dos tercios
             de guiones enseña que falta información cuando en realidad no había
             de dónde sacarla. */}
-        <section className="processPanel">
-          <div className="processPanelHead">
+        <section className={C.processPanel}>
+          <div className={C.processPanelHead}>
             <ScanSearch size={17} />
-            <h3 className="panelTitulo">Resumen del expediente</h3>
-            <a className="panelOrigen" href="#fase-1">
+            <h3 className={C.panelTitulo}>Resumen del expediente</h3>
+            <a className={C.panelOrigen} href="#fase-1">
               Se escribe en los pasos de la Fase 1 →
             </a>
             {/* La carátula es el uso que esta ficha no tenía: entregar el
                 expediente a la AGA o a quien audita sin obligarles a abrir la
                 aplicación y recorrer cinco acordeones. */}
             <button
-              className="secondaryButton compactButton"
+              className={C.compactButton_secondaryButton}
               disabled={descargandoCaratula}
               onClick={descargarCaratula}
               title="Descarga una página con las decisiones del expediente y la archiva como documento"
@@ -919,7 +921,7 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
               {descargandoCaratula ? "Generando…" : "Carátula"}
             </button>
           </div>
-          <div className="fichaGrid">
+          <div className={S.fichaGrid}>
             <Row
               label="Cuantía de la contratación"
               origen="A5"
@@ -950,10 +952,10 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
           </div>
         </section>
 
-        <section className="processPanel" ref={uploadSectionRef}>
-          <div className="processPanelHead">
+        <section className={C.processPanel} ref={uploadSectionRef}>
+          <div className={C.processPanelHead}>
             <UploadCloud size={17} />
-            <h3 className="panelTitulo">Documentos del expediente</h3>
+            <h3 className={C.panelTitulo}>Documentos del expediente</h3>
           </div>
 
           {permisos.upload ? (
@@ -973,7 +975,7 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
                   value={bidderName}
                 />
                 <input accept="application/pdf" className="text-[13px]" ref={fileRef} type="file" />
-                <button className="primaryButton compactButton" disabled={uploading} type="submit">
+                <button className={C.compactButton_primaryButton} disabled={uploading} type="submit">
                   {uploading ? <Loader size={15} /> : <UploadCloud size={15} />}
                   Subir al expediente
                 </button>
@@ -987,7 +989,7 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
                     </option>
                   ))}
                 </Select>
-                <button className="secondaryButton compactButton" disabled={linking || !libraryDocumentId} onClick={linkLibraryDocument} type="button">
+                <button className={C.compactButton_secondaryButton} disabled={linking || !libraryDocumentId} onClick={linkLibraryDocument} type="button">
                   <LinkIcon size={15} />
                   Vincular documento existente
                 </button>
@@ -996,7 +998,7 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
           ) : null}
 
           {documents.length === 0 ? (
-            <p className="sideMuted">Sin documentos cargados.</p>
+            <p className={C.sideMuted}>Sin documentos cargados.</p>
           ) : (
             <ul className="m-0 grid list-none gap-2 p-0">
               {documents.map((doc) => (
@@ -1020,13 +1022,13 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
           )}
         </section>
 
-        <aside className="processSide">
-          <section className="processPanel">
-            <div className="processPanelHead">
+        <aside >
+          <section className={C.processPanel}>
+            <div className={C.processPanelHead}>
               <Clock size={17} />
-              <h3 className="panelTitulo">Línea de tiempo</h3>
+              <h3 className={C.panelTitulo}>Línea de tiempo</h3>
             </div>
-            <ul className="timeline">
+            <ul className={S.timeline}>
               {timeline.map((item, index) => {
                 const Icon = ICONO_TIMELINE[item.tipo];
                 return (
@@ -1047,39 +1049,39 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
             </ul>
           </section>
 
-          <section className="processPanel processSoon">
-            <div className="processPanelHead">
+          <section className={S.processPanel_processSoon}>
+            <div className={C.processPanelHead}>
               <ScanSearch size={17} />
-              <h3 className="panelTitulo">Centro operativo del expediente</h3>
+              <h3 className={C.panelTitulo}>Centro operativo del expediente</h3>
             </div>
-            <div className="sourceMetaGrid">
+            <div className={C.sourceMetaGrid}>
               <span>Documentos: {documents.length}</span>
               <span>Evaluaciones: {evaluations.length}</span>
               <span>Riesgos: {risks[0]?.items?.length ?? 0}</span>
             </div>
-            <div className="sourceActions">
+            <div className={C.sourceActions}>
               <Link
-                className="secondaryButton compactButton"
+                className={C.compactButton_secondaryButton}
                 href={`/analizar?processId=${process.id}&processType=${process.procedure_type ?? ""}`}
               >
                 <ScanSearch size={15} />
                 Analizar documento
               </Link>
               <Link
-                className="secondaryButton compactButton"
+                className={C.compactButton_secondaryButton}
                 href={`/validar?processId=${process.id}&processType=${process.procedure_type ?? ""}&pregunta=${encodeURIComponent(`Validar expediente ${process.nomenclature}`)}`}
               >
                 <ShieldAlert size={15} />
                 Validar procedimiento
               </Link>
               <Link
-                className="secondaryButton compactButton"
+                className={C.compactButton_secondaryButton}
                 href={`/chat?processType=${process.procedure_type ?? ""}&pregunta=${encodeURIComponent(`Revisar expediente ${process.nomenclature} y sus documentos asociados`)}`}
               >
                 <MessageSquareText size={15} />
                 Consultar en chat
               </Link>
-              <Link className="secondaryButton compactButton" href="/documentos">
+              <Link className={C.compactButton_secondaryButton} href="/documentos">
                 <LinkIcon size={15} />
                 Biblioteca normativa
               </Link>
@@ -1093,11 +1095,11 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
                   value={evalBidderName}
                 />
               </label>
-              <button className="primaryButton compactButton" disabled={!permisos.evaluate || evaluating} onClick={evaluateOffer} type="button">
+              <button className={C.compactButton_primaryButton} disabled={!permisos.evaluate || evaluating} onClick={evaluateOffer} type="button">
                 {evaluating ? <Loader size={15} /> : <CheckCircle2 size={15} />}
                 Evaluar oferta
               </button>
-              <button className="secondaryButton compactButton" disabled={!permisos.risks || detectingRisks} onClick={detectRisks} type="button">
+              <button className={C.compactButton_secondaryButton} disabled={!permisos.risks || detectingRisks} onClick={detectRisks} type="button">
                 {detectingRisks ? <Loader size={15} /> : <ShieldAlert size={15} />}
                 Detectar riesgos
               </button>
@@ -1111,13 +1113,13 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
                   ))}
                 </Select>
               </label>
-              <button className="secondaryButton compactButton" disabled={!permisos.draft || drafting} onClick={generateDraft} type="button">
+              <button className={C.compactButton_secondaryButton} disabled={!permisos.draft || drafting} onClick={generateDraft} type="button">
                 {drafting ? <Loader size={15} /> : <Download size={15} />}
                 Generar DOCX
               </button>
               {permisos.evaluate && (process.status === "seleccion" || process.status === "buena_pro") ? (
                 <button
-                  className="secondaryButton compactButton desiertoButton"
+                  className={C.compactButton_secondaryButton}
                   disabled={declaringDesierto}
                   onClick={() => setConfirmDesierto(true)}
                   type="button"
@@ -1129,13 +1131,13 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
             </div>
           </section>
 
-          <section className="processPanel">
-            <div className="processPanelHead">
+          <section className={C.processPanel}>
+            <div className={C.processPanelHead}>
               <CheckCircle2 size={17} />
-              <h3 className="panelTitulo">Última evaluación</h3>
+              <h3 className={C.panelTitulo}>Última evaluación</h3>
             </div>
             {evaluations.length === 0 ? (
-              <p className="sideMuted">Aún no hay matriz de evaluación.</p>
+              <p className={C.sideMuted}>Aún no hay matriz de evaluación.</p>
             ) : (
               <div className="grid gap-2">
                 <div className={`${RESULT_BADGE_BASE} ${RESULT_BADGE[evaluations[0]?.result ?? "riesgo"] ?? RESULT_BADGE.riesgo}`}>
@@ -1167,13 +1169,13 @@ export function ProcessDetail({ permisos, processId }: { permisos: ExpedientePer
             )}
           </section>
 
-          <section className="processPanel">
-            <div className="processPanelHead">
+          <section className={C.processPanel}>
+            <div className={C.processPanelHead}>
               <ShieldAlert size={17} />
-              <h3 className="panelTitulo">Riesgos</h3>
+              <h3 className={C.panelTitulo}>Riesgos</h3>
             </div>
             {risks.length === 0 ? (
-              <p className="sideMuted">Aún no hay matriz de riesgos.</p>
+              <p className={C.sideMuted}>Aún no hay matriz de riesgos.</p>
             ) : (
               <div className="grid gap-2">
                 {(risks[0]?.items ?? []).slice(0, 5).map((risk, index) => (

@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import type { PublicExam } from "@/lib/exam-policy";
 import { EXAM_CURRICULUM } from "@/lib/exam-curriculum";
 import { examStudyReport, type StudyReview } from "@/lib/exam-learning-policy";
+import { C } from "@/app/components/estilos-comunes";
+import { cn } from "@/lib/utils";
 export type SetAttempt = {
   setId: string;
   attemptId: string;
@@ -65,7 +67,7 @@ export function ExamLearningDashboard({
   return (
     <section
       id="exam-review"
-      className="examHistory space-y-4"
+      className={cn(C.examHistory, "space-y-4")}
       aria-labelledby="review-title"
     >
       <h2 id="review-title">Qué estudiar después</h2>
@@ -99,7 +101,7 @@ export function ExamLearningDashboard({
                   ).length;
                   return (
                     <button
-                      className="primaryButton"
+                      className={C.primaryButton}
                       key={regime}
                       disabled={busy || !n}
                       onClick={() => onScheduled(regime)}
@@ -130,7 +132,7 @@ export function ExamLearningDashboard({
                       </p>
                     </div>
                     <button
-                      className="secondaryButton"
+                      className={C.secondaryButton}
                       onClick={() => onTopic(r.topic)}
                     >
                       Estudiar tema
@@ -140,7 +142,7 @@ export function ExamLearningDashboard({
               </ul>
             </>
           )}
-          <details className="examDisclosure">
+          <details className={C.examDisclosure}>
             <summary>Mis resultados en balotarios</summary>
             {data.setAttempts.length ? (
               <ul className="mt-3 space-y-2">
@@ -155,7 +157,7 @@ export function ExamLearningDashboard({
                     </span>
                     <button
                       disabled={busy}
-                      className="secondaryButton"
+                      className={C.secondaryButton}
                       onClick={() => onOpen(a.attemptId)}
                     >
                       Revisar resultado
@@ -208,7 +210,7 @@ export function ExamStudyReport({
   if (!rows) return null;
   const observed = activity?.reduce((n, x) => n + x.seconds, 0) ?? 0;
   return (
-    <section className="examHistory space-y-4" aria-labelledby="study-report">
+    <section className={cn(C.examHistory, "space-y-4")} aria-labelledby="study-report">
       <h2 id="study-report">Tu informe de estudio</h2>
       <p className="text-sm text-muted">
         {exam.attempt.preview
@@ -235,7 +237,7 @@ export function ExamStudyReport({
                 </p>
               </div>
               <button
-                className="secondaryButton"
+                className={C.secondaryButton}
                 onClick={() => onTopic(row.topic)}
               >
                 Practicar este tema
@@ -307,7 +309,7 @@ export function ExamTutor({
     }
   }
   return (
-    <details className="examDisclosure mt-5">
+    <details className={cn(C.examDisclosure, "mt-5")}>
       <summary>Tutor de estudio con IA</summary>
       <p className="mt-3 text-xs text-muted">
         Explicación asistida a partir de las fuentes de esta pregunta. La clave
@@ -320,7 +322,7 @@ export function ExamTutor({
           ["alternatives", "Comparar alternativas"],
         ].map(([action, label]) => (
           <button
-            className="secondaryButton"
+            className={C.secondaryButton}
             key={action}
             disabled={busy}
             onClick={() => void ask(action)}
@@ -486,7 +488,7 @@ export function ExamEditorialTask({
         />
       </label>
       <button
-        className="secondaryButton mt-3"
+        className={cn(C.secondaryButton, "mt-3")}
         disabled={busy || note.trim().length < 10}
         onClick={() => void save()}
       >
@@ -609,7 +611,7 @@ export function ExamEditorialQueue({
               </p>
               {task && <p className="text-xs">Observación: {task.note}</p>}
               <button
-                className="secondaryButton"
+                className={C.secondaryButton}
                 onClick={() => onQuestion(q.id)}
               >
                 Abrir revisión

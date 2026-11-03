@@ -85,6 +85,7 @@ import {
   type ExpedienteCounts,
   type UbicacionSugerida,
 } from "@/lib/expedientes-archivo-actions";
+import { S } from "./expedientes-archivo-workspace-estilos";
 
 // Todo lo que hay debajo se muestra SOLO bajo condicion —otra pestaña, un modal,
 // un panel lateral— y aun asi se descargaba al abrir la pagina. «Buscar» se
@@ -1462,7 +1463,7 @@ export function ExpedientesArchivoWorkspace({
   }
 
   return (
-    <div className="tw expPanel overflow-hidden rounded-exp-lg border border-exp-line bg-exp-panel shadow-exp-sm" id="expedientes-archivo">
+    <div className={cn("tw", S.expPanel, "overflow-hidden rounded-exp-lg border border-exp-line bg-exp-panel shadow-exp-sm")} id="expedientes-archivo">
       {/* Apunta al panel, no al contenido de una pestaña concreta: así el salto
           funciona en las tres y no solo en Buscar. */}
       <a

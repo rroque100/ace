@@ -3,6 +3,8 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, FileSearch, LoaderCircle, X } from "lucide-react";
+import { S } from "./pdf-cite-viewer-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 type PdfCiteButtonProps = {
   documentId: string;
@@ -181,64 +183,64 @@ export function PdfCiteButton({ documentId, page, quote, label = "Ver cita", sid
   return (
     <Dialog.Root modal={!sidePanel} open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <button className="secondaryButton compactButton" type="button">
+        <button className={C.compactButton_secondaryButton} type="button">
           <FileSearch size={15} />
           {label}
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        {!sidePanel ? <Dialog.Overlay className="dialogOverlay" /> : null}
-        <Dialog.Content className={`pdfViewerContent${sidePanel ? " searchPdfPanel" : ""}`} aria-describedby={undefined}>
-          <div className="pdfViewerBar">
+        {!sidePanel ? <Dialog.Overlay className={C.dialogOverlay} /> : null}
+        <Dialog.Content className={`${S.pdfViewerContent}${sidePanel ? (" " + S.searchPdfPanel) : ""}`} aria-describedby={undefined}>
+          <div className={C.pdfViewerBar}>
             <Dialog.Title>{sidePanel ? "Lectura del documento" : "Cita en el documento"}</Dialog.Title>
-            <div className="pdfViewerControls">
-              <button className="iconButton" aria-label="Página anterior" disabled={status !== "ready" || currentPage <= 1} onClick={() => goTo(currentPage - 1)} type="button">
+            <div className={S.pdfViewerControls}>
+              <button className={C.iconButton} aria-label="Página anterior" disabled={status !== "ready" || currentPage <= 1} onClick={() => goTo(currentPage - 1)} type="button">
                 <ChevronLeft size={16} />
               </button>
               <span>
                 {status === "ready" ? `${currentPage} / ${numPages}` : "Cargando…"}
               </span>
-              <button className="iconButton" aria-label="Página siguiente" disabled={status !== "ready" || currentPage >= numPages} onClick={() => goTo(currentPage + 1)} type="button">
+              <button className={C.iconButton} aria-label="Página siguiente" disabled={status !== "ready" || currentPage >= numPages} onClick={() => goTo(currentPage + 1)} type="button">
                 <ChevronRight size={16} />
               </button>
-              <a className="secondaryButton compactButton" href={fallbackHref} rel="noreferrer" target="_blank">
+              <a className={C.compactButton_secondaryButton} href={fallbackHref} rel="noreferrer" target="_blank">
                 <ExternalLink size={15} />
                 PDF exacto
               </a>
               <Dialog.Close asChild>
-                <button className="iconButton" type="button" aria-label="Cerrar documento">
+                <button className={C.iconButton} type="button" aria-label="Cerrar documento">
                   <X size={16} />
                 </button>
               </Dialog.Close>
             </div>
           </div>
 
-          <div ref={stageRef} className="pdfViewerStage">
+          <div ref={stageRef} className={S.pdfViewerStage}>
             {status === "loading" ? (
-              <div className="emptyState">
+              <div className={C.emptyState}>
                 <LoaderCircle size={20} />
                 <span>Cargando documento...</span>
               </div>
             ) : null}
             {status === "error" ? (
-              <div className="emptyState">
+              <div className={C.emptyState}>
                 <span>No se pudo renderizar el visor.</span>
-                <a className="primaryButton" href={fallbackHref} rel="noreferrer" target="_blank">
+                <a className={C.primaryButton} href={fallbackHref} rel="noreferrer" target="_blank">
                   Abrir PDF en la página {page ?? 1}
                 </a>
               </div>
             ) : null}
-            <div className="pdfCanvasWrap" style={{ display: status === "ready" ? "block" : "none" }}>
+            <div className={S.pdfCanvasWrap} style={{ display: status === "ready" ? "block" : "none" }}>
               <canvas ref={canvasRef} />
               {highlights.map((rect, index) => (
                 <span
-                  className="pdfHighlight"
+                  className={S.pdfHighlight}
                   key={index}
                   style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
                 />
               ))}
               {status === "ready" && highlights.length === 0 && quote ? (
-                <span className="pdfHint">No se pudo resaltar texto exacto; revise la pagina indicada.</span>
+                <span className={S.pdfHint}>No se pudo resaltar texto exacto; revise la pagina indicada.</span>
               ) : null}
             </div>
           </div>

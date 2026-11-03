@@ -2,13 +2,14 @@ import Link from "next/link";
 import { FileSearch } from "lucide-react";
 import { AppShell } from "../components/app-shell";
 import { SavedWorkspace } from "../components/saved-workspace";
+import { C } from "@/app/components/estilos-comunes";
 
 export default function GuardadoPage() {
   return (
     <AppShell
       active="guardado"
       action={
-        <Link className="secondaryButton" href="/busqueda">
+        <Link className={C.secondaryButton} href="/busqueda">
           <FileSearch size={17} />
           Ir a Consultas
         </Link>
@@ -16,7 +17,7 @@ export default function GuardadoPage() {
       eyebrow="Engagement"
       title="Mis carpetas y guardados"
     >
-      <section className="singleWorkspace">
+      <section className={C.singleWorkspace}>
         <SavedWorkspace />
       </section>
     </AppShell>

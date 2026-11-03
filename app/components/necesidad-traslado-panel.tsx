@@ -2,6 +2,7 @@
 
 import { CheckCircle2, ClipboardCheck, Loader } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { C } from "@/app/components/estilos-comunes";
 
 // Panel de traslado de la propuesta IA a la ficha de necesidad.
 //
@@ -141,11 +142,11 @@ export function TrasladoPanel({
       })}
 
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
-        <button className="primaryButton compactButton" disabled={trasladando || aprobados === 0} onClick={onTrasladar} type="button">
+        <button className={C.compactButton_primaryButton} disabled={trasladando || aprobados === 0} onClick={onTrasladar} type="button">
           {trasladando ? <Loader size={14} /> : <CheckCircle2 size={14} />} Trasladar {aprobados} campo
           {aprobados === 1 ? "" : "s"}
         </button>
-        <button className="secondaryButton compactButton" onClick={onDescartar} type="button">
+        <button className={C.compactButton_secondaryButton} onClick={onDescartar} type="button">
           Descartar
         </button>
         {aprobados === 0 ? (

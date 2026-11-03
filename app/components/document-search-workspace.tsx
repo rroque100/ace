@@ -45,9 +45,9 @@ import {
   type DocumentSearchResult,
   type SearchClassification,
 } from "@/lib/document-search";
-
 import { S } from "./document-search-workspace-estilos";
-import { cn } from "@/lib/utils";
+import { C } from "@/app/components/estilos-comunes";
+
 type CatalogueEntry = {
   title: string; documentNumber?: string | null;
   documentId: string;
@@ -95,17 +95,14 @@ const initialFilters = (params: { get: (key: string) => string | null }) =>
       ].map((key) => [key, params.get(key) ?? undefined]),
     ),
   });
-// En la tarjeta del documento el extracto se recorta a cuatro líneas; dentro de «Ver coincidencias» se muestra entero.
-const RECORTE_TARJETA = "mt-3! mb-3! [display:-webkit-box] [-webkit-line-clamp:4] [-webkit-box-orient:vertical] overflow-hidden";
-
 function Excerpt({
   text,
   query,
-  literal, words = false, tarjeta = false,
+  literal, words = false,
 }: {
   text: string;
   query: string;
-  literal: boolean; words?: boolean; tarjeta?: boolean;
+  literal: boolean; words?: boolean;
 }) {
   text = readableSearchPreview(text);
   const parts = literal
@@ -123,7 +120,7 @@ function Excerpt({
   const start = Math.max(0, before.length - 180);
   const window = text.slice(start, start + 420);
   return (
-    <p className={cn(S.documentMatchText, tarjeta && RECORTE_TARJETA)}>
+    <p className={S.documentMatchText}>
       {start > 0 ? "… " : ""}
       {(literal
         ? literalMatchParts(window, query)
@@ -196,7 +193,7 @@ function DocumentCard({
     .map((item) => item.label);
   return (
     <article className={S.documentResult}>
-      <label className="documentSelect"><input type="checkbox" checked={selected} disabled={!selected && selectionFull} onChange={onSelect} /> Seleccionar para consultar con IA · hasta 8</label>
+      <label className={S.documentSelect}><input type="checkbox" checked={selected} disabled={!selected && selectionFull} onChange={onSelect} /> Seleccionar para consultar con IA · hasta 8</label>
       <div className={S.documentResultMeta}>
         <span>{documentTypeLabel(document.documentType)}</span>
         <span>{document.sourceEntity || "Entidad sin registrar"}</span>
@@ -217,7 +214,7 @@ function DocumentCard({
       {document.dates?.version ? <small className={S.documentVersion}>Versión: {document.dates.version}</small> : null}
       {document.versionNote ? <p className={S.documentSearchHint}>{document.versionNote}</p> : null}
       {document.relatedVersions?.length ? <details className={S.documentVersions}><summary>Otras versiones ({document.relatedVersions.length})</summary>{document.relatedVersions.map(version => <Link key={version.documentId} href={legalCenterHref("normas",{documentId:version.documentId,documentType:document.documentType})}>{version.title}</Link>)}<small>La versión más reciente no confirma su aplicación al caso.</small></details> : null}
-      <div className="documentResultTags">
+      <div className={S.documentResultTags}>
         <LegalValidityBadge value={document.review?.validityRecord} review={document.review?.validity} />
         {objects.length || subjects.length ? (
           <span>
@@ -238,13 +235,12 @@ function DocumentCard({
       </p>
       {matches[0] ? (
         <Excerpt
-          tarjeta
           text={matches[0].excerpt}
           query={mode === "semantic" ? lexicalTopic(query) : query}
           literal={mode === "literal"} words={mode !== "literal"}
         />
       ) : (
-        <p className={cn(S.documentMatchText, RECORTE_TARJETA)}>
+        <p className={S.documentMatchText}>
           La coincidencia está en el título o en el texto agregado del
           documento. No se ha localizado una página exacta para esta frase.
         </p>
@@ -253,7 +249,7 @@ function DocumentCard({
       <div className={S.documentResultActions}>
         <PdfCiteButton documentId={document.documentId} page={firstPage} sidePanel quote={mode === "literal" ? query : matches[0]?.excerpt} label="Leer PDF" />
         <button
-          className="secondaryButton"
+          className={C.secondaryButton}
           type="button"
           onClick={onChat}
           disabled={busy}
@@ -261,7 +257,7 @@ function DocumentCard({
           <MessageSquareText size={17} />
           {busy ? "Abriendo chat…" : "Consultar en Chat"}
         </button>
-        <Link className="secondaryButton" href={legalCenterHref("normas",{documentId:document.documentId,documentType:document.documentType})}>Ver en Normativa</Link>
+        <Link className={C.secondaryButton} href={legalCenterHref("normas",{documentId:document.documentId,documentType:document.documentType})}>Ver en Normativa</Link>
         <SaveButton
           itemType="documento"
           documentId={document.documentId}
@@ -338,7 +334,7 @@ function DocumentCard({
         {mode === "literal" && !noMoreMatches && matches.length < document.matchCount ? (
           <button
             type="button"
-            className="secondaryButton"
+            className={C.secondaryButton}
             onClick={() => void more()}
             disabled={loading}
           >
@@ -662,9 +658,9 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
             </label></div>
   );
   return (
-    <div className="documentSearchWorkspace">
+    <div className={S.documentSearchWorkspace}>
       <LegalCenterNav active="busqueda" filters={filters} />
-      <section className={`${S.documentSearchIntro}${result ? " compactSearchIntro" : ""}`}>
+      <section className={`${S.documentSearchIntro}${result ? (" " + S.compactSearchIntro) : ""}`}>
         <div>
         <span className={S.documentSearchEyebrow}>TU BIBLIOTECA JURÍDICA</span>
         <h2>Encuentra el documento que necesitas</h2>
@@ -726,7 +722,7 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
         <label htmlFor="document-search-query">
           Busca una norma, un número o describe tu tema
         </label>
-        <div className="documentSearchComposer">
+        <div className={S.documentSearchComposer}>
           <textarea
             id="document-search-query"
             ref={inputRef}
@@ -745,7 +741,7 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
           />
           <VoiceSearch filters={filters} onApply={input=>{setQuery(input.query);setMode(input.mode);setFilters(input.filters);void run(1,input);}} />
           <button
-            className="primaryButton"
+            className={C.primaryButton}
             type="submit"
             disabled={
               loading ||
@@ -754,7 +750,7 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
             }
           >
             {loading ? (
-              <LoaderCircle size={18} className="spin" />
+              <LoaderCircle size={18} className={C.spin} />
             ) : (
               <Search size={18} />
             )}{" "}
@@ -772,8 +768,8 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
         {mode !== "semantic" ? <label className={S.documentLiteralChoice}>Buscar como<select aria-label="Buscar como" value={mode} onChange={event=>setMode(event.target.value as "literal"|"all_words")}><option value="literal">Frase exacta o número documental</option><option value="all_words">Todas estas palabras</option></select></label> : null}
         <details className={S.searchPublicationRange}><summary>Fecha de publicación original</summary><label>Desde<input type="date" value={filters.publishedFrom ?? ""} onChange={e=>setFilters(current=>({...current,publishedFrom:e.target.value}))}/></label><label>Hasta<input type="date" min={filters.publishedFrom || undefined} value={filters.publishedTo ?? ""} onChange={e=>setFilters(current=>({...current,publishedTo:e.target.value}))}/></label><small>Incluye solo documentos con fecha de publicación original registrada.</small></details>
         </details>
-        <button type="button" className={cn("secondaryButton", S.mobileFilterToggle)} onClick={()=>{setMobileFilters(true); if(filtersRef.current) filtersRef.current.open=true;}}>Más filtros</button>
-        <details ref={filtersRef} role={mobileFilters?"dialog":undefined} aria-modal={mobileFilters||undefined} aria-label={mobileFilters?"Filtros de búsqueda":undefined} className={`${S.documentSearchFilters}${mobileFilters ? " mobileOpen" : ""}`}>
+        <button type="button" className={S.mobileFilterToggle_secondaryButton} onClick={()=>{setMobileFilters(true); if(filtersRef.current) filtersRef.current.open=true;}}>Más filtros</button>
+        <details ref={filtersRef} role={mobileFilters?"dialog":undefined} aria-modal={mobileFilters||undefined} aria-label={mobileFilters?"Filtros de búsqueda":undefined} className={`${S.documentSearchFilters}${mobileFilters ? (" " + S.mobileOpen) : ""}`}>
           <div className={S.mobileFilterHeader}><strong>Filtros</strong><button type="button" onClick={()=>setMobileFilters(false)} aria-label="Cerrar filtros">×</button></div>{mobileFilters ? primaryFilters : null}
           <summary>
             <SlidersHorizontal size={17} />
@@ -963,12 +959,12 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
           />
           <button
             type="button"
-            className="secondaryButton"
+            className={C.secondaryButton}
             onClick={() => setFilters({})}
           >
             Quitar todos los filtros
           </button>
-          <div className={S.mobileFilterFooter}><button type="button" className="secondaryButton" onClick={()=>setFilters({})}>Restablecer</button><button type="button" className="primaryButton" onClick={()=>{setMobileFilters(false); if(filtersRef.current) filtersRef.current.open=false; void run();}}>Aplicar filtros</button></div>
+          <div className={S.mobileFilterFooter}><button type="button" className={C.secondaryButton} onClick={()=>setFilters({})}>Restablecer</button><button type="button" className={C.primaryButton} onClick={()=>{setMobileFilters(false); if(filtersRef.current) filtersRef.current.open=false; void run();}}>Aplicar filtros</button></div>
         </details>
         {activeFilters.length ? (
           <div className={S.documentActiveFilters}>
@@ -991,9 +987,9 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
           </div>
         ) : null}
       </form>
-      <div className="documentLibraryTools">
+      <div className={S.documentLibraryTools}>
       <LegalSearchHistory revision={historyRevision} onRestore={restore} />
-      {savedSearch && !lastInput && !query ? <button type="button" className="secondaryButton" onClick={()=>{setQuery(savedSearch.input.query);setMode(savedSearch.input.mode);setFilters(savedSearch.input.filters);setSort(savedSearch.input.sort);setPageSize(savedSearch.input.pageSize);setSelected(savedSearch.selected);restoredScroll.current=savedSearch.scroll;void run(savedSearch.input.page,savedSearch.input);setSavedSearch(null);}}>Retomar búsqueda anterior</button> : null}
+      {savedSearch && !lastInput && !query ? <button type="button" className={C.secondaryButton} onClick={()=>{setQuery(savedSearch.input.query);setMode(savedSearch.input.mode);setFilters(savedSearch.input.filters);setSort(savedSearch.input.sort);setPageSize(savedSearch.input.pageSize);setSelected(savedSearch.selected);restoredScroll.current=savedSearch.scroll;void run(savedSearch.input.page,savedSearch.input);setSavedSearch(null);}}>Retomar búsqueda anterior</button> : null}
       <details className={S.documentCoverage}><summary>Cobertura de la biblioteca · {catalogueError ? "No disponible" : catalogueReady ? `${catalogue.length} documentos indexados` : "Cargando…"}</summary>{libraryCoverage?<p>Registrados: {libraryCoverage.registered} · Indexados: {libraryCoverage.indexed} · En procesamiento: {libraryCoverage.processing} · Por procesar: {libraryCoverage.uploaded} · Con error: {libraryCoverage.failed}. Publicación original registrada: {libraryCoverage.publicationDatesKnown}. Índice de texto: {libraryCoverage.textIndexDocuments} documentos.</p>:null}{coverageWarning?<p role="status">{coverageWarning}</p>:null}<p>Solo se buscan documentos institucionales con texto indexado. El catálogo puede no incluir todos los documentos publicados.</p>{OFFICIAL_CORPUS_TYPES.map(type=><span key={type.value}>{type.label}: {catalogue.filter(row=>row.documentType===type.value).length || "Sin documentos indexados"} </span>)}</details>
       </div>
       {error ? (
@@ -1006,7 +1002,7 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
           {result ? "Buscando documentos. Puedes seguir revisando los resultados anteriores." : "Buscando coincidencias en los documentos disponibles…"}
         </p>
       ) : null}
-      {selected.length ? <section className={S.documentSelection} aria-label="Fuentes seleccionadas"><strong>{selected.length} de 8 documentos seleccionados</strong><div>{selected.map(item=><span key={item.documentId}>{item.title}<button type="button" aria-label={`Quitar ${item.title}`} onClick={()=>setSelected(current=>current.filter(row=>row.documentId!==item.documentId))}>×</button></span>)}</div><label><input type="checkbox" checked={expandCorpus} onChange={event=>setExpandCorpus(event.target.checked)}/> Permitir que el chat amplíe la búsqueda con otras fuentes</label><p>{expandCorpus?"El chat podrá consultar otras fuentes del corpus.":"El chat usará solo los documentos seleccionados."}</p><button type="button" className="primaryButton" disabled={Boolean(chatBusy)} onClick={()=>void chatSelection()}>Consultar selección con IA</button><button type="button" onClick={()=>setSelected([])}>Vaciar selección</button></section> : null}
+      {selected.length ? <section className={S.documentSelection} aria-label="Fuentes seleccionadas"><strong>{selected.length} de 8 documentos seleccionados</strong><div>{selected.map(item=><span key={item.documentId}>{item.title}<button type="button" aria-label={`Quitar ${item.title}`} onClick={()=>setSelected(current=>current.filter(row=>row.documentId!==item.documentId))}>×</button></span>)}</div><label><input type="checkbox" checked={expandCorpus} onChange={event=>setExpandCorpus(event.target.checked)}/> Permitir que el chat amplíe la búsqueda con otras fuentes</label><p>{expandCorpus?"El chat podrá consultar otras fuentes del corpus.":"El chat usará solo los documentos seleccionados."}</p><button type="button" className={C.primaryButton} disabled={Boolean(chatBusy)} onClick={()=>void chatSelection()}>Consultar selección con IA</button><button type="button" onClick={()=>setSelected([])}>Vaciar selección</button></section> : null}
       {result ? (
         <section
           ref={resultsRef}
@@ -1108,8 +1104,8 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
                   : "Solo se ha consultado el texto indexado del corpus institucional."}
               </p>
               <div className={S.documentEmptyActions}>
-                {result.mode === "literal" ? <button type="button" className="secondaryButton" onClick={()=>{const next={...(lastInput ?? currentInput),mode:"all_words" as const};setMode("all_words");void run(1,next);}}>Buscar todas las palabras</button> : null}
-                {activeFilters.length ? <button type="button" className="secondaryButton" onClick={()=>{const next={...(lastInput ?? currentInput),filters:{}};setFilters({});void run(1,next);}}>Buscar sin filtros</button> : null}
+                {result.mode === "literal" ? <button type="button" className={C.secondaryButton} onClick={()=>{const next={...(lastInput ?? currentInput),mode:"all_words" as const};setMode("all_words");void run(1,next);}}>Buscar todas las palabras</button> : null}
+                {activeFilters.length ? <button type="button" className={C.secondaryButton} onClick={()=>{const next={...(lastInput ?? currentInput),filters:{}};setFilters({});void run(1,next);}}>Buscar sin filtros</button> : null}
               </div>
             </div>
           ) : null}
@@ -1120,7 +1116,7 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
             >
               <button
                 type="button"
-                className="secondaryButton"
+                className={C.secondaryButton}
                 disabled={loading || dirty || result.page <= 1}
                 onClick={() =>
                   lastInput && void run(result.page - 1, lastInput)
@@ -1134,7 +1130,7 @@ export function DocumentSearchWorkspace({ ownerId }: { ownerId: string }) {
               </span>
               <button
                 type="button"
-                className="secondaryButton"
+                className={C.secondaryButton}
                 disabled={loading || dirty || result.page >= result.pages}
                 onClick={() =>
                   lastInput && void run(result.page + 1, lastInput)

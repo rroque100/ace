@@ -2,6 +2,7 @@
 
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
+import { C } from "@/app/components/estilos-comunes";
 
 type Props = { children: ReactNode; fallback?: ReactNode };
 type State = { hasError: boolean; error: Error | null };
@@ -24,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       if (this.props.fallback) return this.props.fallback;
       return (
-        <div className="emptyState" style={{ display: "grid", gap: 8, padding: 24, textAlign: "center" }}>
+        <div className={C.emptyState} style={{ display: "grid", gap: 8, padding: 24, textAlign: "center" }}>
           <div style={{ margin: "0 auto" }}>
             <AlertTriangle size={24} />
           </div>
@@ -33,7 +34,7 @@ export class ErrorBoundary extends Component<Props, State> {
             {this.state.error?.message ?? "Error inesperado al cargar la p&aacute;gina."}
           </p>
           <button
-            className="secondaryButton"
+            className={C.secondaryButton}
             onClick={() => this.setState({ hasError: false, error: null })}
             style={{ justifySelf: "center" }}
             type="button"

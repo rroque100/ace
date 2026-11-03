@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { Database, Download, FileText, LoaderCircle, Search, Trash2 } from "lucide-react";
+import { C } from "@/app/components/estilos-comunes";
 
 type ContratoRow = {
   id: string;
@@ -88,15 +89,15 @@ export function ContratoCpList({ onLoad }: { onLoad: (id: string) => void }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <div className="toolPanelHeader">
+      <div className={C.toolPanelHeader}>
         <div>
-          <p className="eyebrow">Contratos guardados</p>
+          <p className={C.eyebrow}>Contratos guardados</p>
           <h2>Mis contratos · Comparación de Precios</h2>
         </div>
         <Database size={22} />
       </div>
 
-      {error ? <p className="formMessage errorText">{error}</p> : null}
+      {error ? <p className={C.errorText_formMessage}>{error}</p> : null}
 
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <Search size={15} style={{ color: "var(--muted, #667)" }} />
@@ -105,7 +106,7 @@ export function ContratoCpList({ onLoad }: { onLoad: (id: string) => void }) {
 
       {cargando ? (
         <div style={{ textAlign: "center", padding: 20, color: "var(--muted, #667)", fontSize: 13 }}>
-          <LoaderCircle className="spinIcon" size={18} /> Cargando…
+          <LoaderCircle className={C.spinIcon} size={18} /> Cargando…
         </div>
       ) : filtrados.length === 0 ? (
         <p style={{ color: "var(--muted, #667)", fontSize: 13, fontStyle: "italic" }}>
@@ -128,13 +129,13 @@ export function ContratoCpList({ onLoad }: { onLoad: (id: string) => void }) {
                 </div>
               </div>
               <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
-                <button type="button" className="secondaryButton" style={{ padding: "4px 8px", fontSize: 12 }} onClick={() => onLoad(r.id)} title="Cargar en el formulario">
+                <button type="button" className={C.secondaryButton} style={{ padding: "4px 8px", fontSize: 12 }} onClick={() => onLoad(r.id)} title="Cargar en el formulario">
                   <Database size={13} /> Cargar
                 </button>
-                <button type="button" className="secondaryButton" style={{ padding: "4px 8px", fontSize: 12 }} disabled={generando === r.id} onClick={() => descargarDocx(r.id)} title="Descargar DOCX">
-                  {generando === r.id ? <LoaderCircle className="spinIcon" size={13} /> : <Download size={13} />} DOCX
+                <button type="button" className={C.secondaryButton} style={{ padding: "4px 8px", fontSize: 12 }} disabled={generando === r.id} onClick={() => descargarDocx(r.id)} title="Descargar DOCX">
+                  {generando === r.id ? <LoaderCircle className={C.spinIcon} size={13} /> : <Download size={13} />} DOCX
                 </button>
-                <button type="button" className="secondaryButton" style={{ padding: "4px 8px", fontSize: 12, color: "#c0392b" }} disabled={eliminando === r.id} onClick={() => eliminar(r.id)} title="Eliminar">
+                <button type="button" className={C.secondaryButton} style={{ padding: "4px 8px", fontSize: 12, color: "#c0392b" }} disabled={eliminando === r.id} onClick={() => eliminar(r.id)} title="Eliminar">
                   <Trash2 size={13} />
                 </button>
               </div>

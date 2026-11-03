@@ -7,6 +7,7 @@ import { VistaPreviaContratoCp } from "./contrato-cp-preview";
 import { SectionBadge } from "./contrato-sie-section-badge";
 import { useAutoSave } from "./contrato-sie-autosave";
 import type { SectionStatus } from "./contrato-sie-validation";
+import { C } from "@/app/components/estilos-comunes";
 
 type Bien = { paquete: string; descripcion: string; marca: string; unidad: string; cantidad: string };
 type PrecioItem = { concepto: string; marca: string; unidad: string; cantidad: string; precioUnitario: string; precioTotal: string };
@@ -337,18 +338,18 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
   }
 
   return (
-    <div className="toolPanel">
-      <div className="toolPanelHeader">
+    <div className={C.toolPanel}>
+      <div className={C.toolPanelHeader}>
         <div>
-          <p className="eyebrow">Comparación de Precios · Ley 32069 (2026)</p>
+          <p className={C.eyebrow}>Comparación de Precios · Ley 32069 (2026)</p>
           <h2>Generar contrato de Comparación de Precios</h2>
         </div>
         <FileText size={22} />
       </div>
 
-      <div className="toolBody" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {error ? <p className="formMessage errorText">{error}</p> : null}
-        {ok ? <p className="formMessage">{ok}</p> : null}
+      <div className={C.toolBody} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {error ? <p className={C.errorText_formMessage}>{error}</p> : null}
+        {ok ? <p className={C.formMessage}>{ok}</p> : null}
 
         {showRestoreBanner ? (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", borderRadius: 8, background: "rgba(5,150,105,0.08)", color: "#047857", fontSize: 12.5, fontWeight: 500 }}>
@@ -421,8 +422,8 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
             </Row>
             <Row label="PDF del proceso">
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                <label style={{ cursor: subiendo === "proceso" ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }} className="secondaryButton">
-                  {subiendo === "proceso" ? <LoaderCircle className="spinIcon" size={16} /> : procesoCargado ? <CheckCircle2 size={16} style={{ color: "#059669" }} /> : <FileUp size={16} />}
+                <label style={{ cursor: subiendo === "proceso" ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }} className={C.secondaryButton}>
+                  {subiendo === "proceso" ? <LoaderCircle className={C.spinIcon} size={16} /> : procesoCargado ? <CheckCircle2 size={16} style={{ color: "#059669" }} /> : <FileUp size={16} />}
                   {subiendo === "proceso" ? "Extrayendo con IA…" : procesoCargado ? "Leído con IA" : "Extraer datos con IA"}
                   <input type="file" accept="application/pdf" style={{ display: "none" }} disabled={Boolean(subiendo)} onChange={(e) => { const f = e.target.files?.[0]; if (f) extraer(f, "proceso"); e.target.value = ""; }} />
                 </label>
@@ -468,8 +469,8 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
             </Row>
             <Row label="PDF del contratista">
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                <label style={{ cursor: subiendo === "postor" ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }} className="secondaryButton">
-                  {subiendo === "postor" ? <LoaderCircle className="spinIcon" size={16} /> : postorCargado ? <CheckCircle2 size={16} style={{ color: "#059669" }} /> : <FileUp size={16} />}
+                <label style={{ cursor: subiendo === "postor" ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }} className={C.secondaryButton}>
+                  {subiendo === "postor" ? <LoaderCircle className={C.spinIcon} size={16} /> : postorCargado ? <CheckCircle2 size={16} style={{ color: "#059669" }} /> : <FileUp size={16} />}
                   {subiendo === "postor" ? "Extrayendo con IA…" : postorCargado ? "Leído con IA" : "Extraer datos con IA"}
                   <input type="file" accept="application/pdf" style={{ display: "none" }} disabled={Boolean(subiendo)} onChange={(e) => { const f = e.target.files?.[0]; if (f) extraer(f, "postor"); e.target.value = ""; }} />
                 </label>
@@ -496,7 +497,7 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
               </div>
             ))}
             <div>
-              <button type="button" className="secondaryButton" onClick={() => setBienes((r) => [...r, { paquete: "", descripcion: "", marca: "", unidad: "", cantidad: "" }])}>
+              <button type="button" className={C.secondaryButton} onClick={() => setBienes((r) => [...r, { paquete: "", descripcion: "", marca: "", unidad: "", cantidad: "" }])}>
                 <Plus size={15} /> Agregar bien
               </button>
             </div>
@@ -557,8 +558,8 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <Row label="PDF de precios / oferta">
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                <label style={{ cursor: subiendo === "precios" ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }} className="secondaryButton">
-                  {subiendo === "precios" ? <LoaderCircle className="spinIcon" size={16} /> : preciosCargados ? <CheckCircle2 size={16} style={{ color: "#059669" }} /> : <FileUp size={16} />}
+                <label style={{ cursor: subiendo === "precios" ? "wait" : "pointer", display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }} className={C.secondaryButton}>
+                  {subiendo === "precios" ? <LoaderCircle className={C.spinIcon} size={16} /> : preciosCargados ? <CheckCircle2 size={16} style={{ color: "#059669" }} /> : <FileUp size={16} />}
                   {subiendo === "precios" ? "Extrayendo con IA…" : preciosCargados ? "Leído con IA" : "Extraer precios con IA"}
                   <input type="file" accept="application/pdf" style={{ display: "none" }} disabled={Boolean(subiendo)} onChange={(e) => { const f = e.target.files?.[0]; if (f) extraer(f, "precios"); e.target.value = ""; }} />
                 </label>
@@ -604,11 +605,11 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
               </div>
             )}
             <div style={{ display: "flex", gap: 8 }}>
-              <button type="button" className="secondaryButton" onClick={() => setPreciosItems((r) => [...r, { concepto: "", marca: "", unidad: "", cantidad: "", precioUnitario: "", precioTotal: "" }])}>
+              <button type="button" className={C.secondaryButton} onClick={() => setPreciosItems((r) => [...r, { concepto: "", marca: "", unidad: "", cantidad: "", precioUnitario: "", precioTotal: "" }])}>
                 <Plus size={15} /> Agregar ítem
               </button>
               {preciosItems.length > 0 ? (
-                <button type="button" className="secondaryButton" onClick={() => { setPreciosItems([]); setPreciosTotalGeneral(""); }}>
+                <button type="button" className={C.secondaryButton} onClick={() => { setPreciosItems([]); setPreciosTotalGeneral(""); }}>
                   Limpiar
                 </button>
               ) : null}
@@ -629,22 +630,22 @@ export function ContratoCpForm({ contratoId, onSaved }: { contratoId?: string | 
           </div>
         </Section>
 
-        <div className="formActions" style={{ marginTop: 8 }}>
+        <div className={C.formActions} style={{ marginTop: 8 }}>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flex: 1, flexWrap: "wrap" }}>
             <div style={{ display: "flex", border: "1px solid var(--line, #e2e4ea)", borderRadius: 6, overflow: "hidden" }}>
               <button type="button" onClick={() => setFormato("docx")} style={{ padding: "6px 12px", fontSize: 12, fontWeight: formato === "docx" ? 700 : 400, background: formato === "docx" ? "var(--brand, #0f766e)" : "transparent", color: formato === "docx" ? "#fff" : "var(--text, #222)", border: 0, cursor: "pointer" }}>DOCX</button>
               <button type="button" onClick={() => setFormato("pdf")} style={{ padding: "6px 12px", fontSize: 12, fontWeight: formato === "pdf" ? 700 : 400, background: formato === "pdf" ? "var(--brand, #0f766e)" : "transparent", color: formato === "pdf" ? "#fff" : "var(--text, #222)", border: 0, cursor: "pointer" }}>PDF</button>
             </div>
-            <button type="button" className="secondaryButton" disabled={guardando} onClick={guardarEnDB} title={dbId ? "Actualizar contrato guardado" : "Guardar en la base de datos"}>
-              {guardando ? <LoaderCircle className="spinIcon" size={15} /> : <Save size={15} />} {dbId ? "Actualizar" : "Guardar"}
+            <button type="button" className={C.secondaryButton} disabled={guardando} onClick={guardarEnDB} title={dbId ? "Actualizar contrato guardado" : "Guardar en la base de datos"}>
+              {guardando ? <LoaderCircle className={C.spinIcon} size={15} /> : <Save size={15} />} {dbId ? "Actualizar" : "Guardar"}
             </button>
             {dbId ? (
-              <button type="button" className="secondaryButton" disabled={guardando} onClick={eliminarDeDB} title="Eliminar contrato guardado" style={{ color: "#c0392b" }}>
+              <button type="button" className={C.secondaryButton} disabled={guardando} onClick={eliminarDeDB} title="Eliminar contrato guardado" style={{ color: "#c0392b" }}>
                 <Trash2 size={15} />
               </button>
             ) : null}
           </div>
-          <button className="primaryButton" type="button" onClick={validarYPrevisualizar}>
+          <button className={C.primaryButton} type="button" onClick={validarYPrevisualizar}>
             <FileText size={18} /> Vista previa del contrato
           </button>
         </div>

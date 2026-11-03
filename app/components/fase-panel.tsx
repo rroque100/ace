@@ -148,6 +148,8 @@ import { PuntajesEditor } from "./puntajes-editor";
 import { RequisitosCalificacionEditor } from "./requisitos-calificacion-editor";
 import { VARIANTES_AMBIGUAS } from "@/lib/bases-plantillas";
 import { cn } from "@/lib/utils";
+import { S } from "./fase-panel-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 const STATUS_ORDER: HitoStatus[] = ["pendiente", "en_curso", "hecho", "na"];
 
@@ -524,7 +526,7 @@ function Campo({
       </span>
       {!disabled ? (
         <button
-          className="secondaryButton compactButton"
+          className={C.compactButton_secondaryButton}
           onClick={() => onChange(propuesto)}
           type="button"
         >
@@ -559,7 +561,7 @@ function Campo({
       </span>
       {!disabled && !yaIncorporado ? (
         <button
-          className="secondaryButton compactButton"
+          className={C.compactButton_secondaryButton}
           onClick={() => onChange(actual ? `${actual}\n\n${insumo}` : insumo)}
           type="button"
         >
@@ -612,7 +614,7 @@ function Campo({
         </span>
         {!disabled && !yaTraeRiesgos ? (
           <button
-            className="secondaryButton compactButton"
+            className={C.compactButton_secondaryButton}
             onClick={() => onChange(actual && actual !== "NO CORRESPONDE" ? `${actual}\n\n${riesgosNec}` : riesgosNec)}
             type="button"
           >
@@ -637,7 +639,7 @@ function Campo({
       </span>
       {!disabled ? (
         <button
-          className="secondaryButton compactButton"
+          className={C.compactButton_secondaryButton}
           onClick={() => onChange(sugTexto)}
           type="button"
         >
@@ -669,7 +671,7 @@ function Campo({
         {actual ? " (reemplazará la fecha actual)" : ""}.
       </span>
       {!disabled ? (
-        <button className="secondaryButton compactButton" onClick={() => onChange(fechaCalculada)} type="button">
+        <button className={C.compactButton_secondaryButton} onClick={() => onChange(fechaCalculada)} type="button">
           {actual ? "Reemplazar" : "Usar esta fecha"}
         </button>
       ) : null}
@@ -2163,7 +2165,7 @@ function PasoCard({
               CÓMO se hace en este procedimiento, que es otra pregunta. Cuando los
               tres se veían iguales, la más decisiva se perdía entre las otras. */}
           {aplicabilidad?.estado === "no_aplica" ? (
-            <div className={cn(GATING, "pasoGatingNoAplica")}>
+            <div className={cn(GATING, S.pasoGatingNoAplica)}>
               <Ban size={13} />
               <span>
                 <strong>No corresponde a este expediente.</strong> {aplicabilidad.motivo}
@@ -2193,7 +2195,7 @@ function PasoCard({
           ) : null}
 
           {aplicabilidad?.nota && aplicabilidad.estado !== "no_aplica" ? (
-            <div className={cn(GATING, "pasoGatingComo")}>
+            <div className={cn(GATING, S.pasoGatingComo)}>
               <Lightbulb size={13} />
               <span>
                 <strong>Cómo se hace en este procedimiento.</strong>
@@ -2273,7 +2275,7 @@ function PasoCard({
                 onClick={() => void redactarConIA()}
                 type="button"
               >
-                {redactandoIA ? <Loader className="spinIcon" size={13} /> : <Sparkles size={13} />}
+                {redactandoIA ? <Loader className={C.spinIcon} size={13} /> : <Sparkles size={13} />}
                 {redactandoIA
                   ? "Redactando…"
                   : code === "A2"
@@ -2432,7 +2434,7 @@ function PasoCard({
                   señalando ese punto desde plegado. */}
               <button
                 aria-expanded={contextoAbierto}
-                className={`pasoContextoToggle ${modificaPac === null ? "pasoContextoAviso" : ""}`}
+                className={`${S.pasoContextoToggle} ${modificaPac === null ? S.pasoContextoAviso : ""}`}
                 onClick={() => setContextoAbierto((v) => !v)}
                 type="button"
               >
@@ -2674,7 +2676,7 @@ function PasoCard({
                     </div>
                     {canManage && !yaEsta ? (
                       <button
-                        className="secondaryButton compactButton"
+                        className={C.compactButton_secondaryButton}
                         onClick={() =>
                           setDraftData((prev) => {
                             const actual = String(prev[ins.campo] ?? "").trim();
@@ -2725,20 +2727,20 @@ function PasoCard({
                     return (
                     <Fragment key={campo.name}>
                     {nuevoGrupo ? (
-                      <div className="pasoGrupo" data-completo={grupoCompleto ? "si" : undefined}>
+                      <div className={S.pasoGrupo} data-completo={grupoCompleto ? "si" : undefined}>
                         <span className="min-w-0 flex-1 text-[11px] font-bold uppercase tracking-[0.03em] text-ink">{campo.grupo}</span>
                         {est && est.total > 0 ? (
-                          <span className="pasoGrupoProgreso">
-                            <span className="pasoGrupoCheck">
+                          <span className={S.pasoGrupoProgreso}>
+                            <span className={S.pasoGrupoCheck}>
                               <Check size={13} aria-hidden /> completo
                             </span>
                             <span
-                              className="pasoGrupoBarra"
+                              className={S.pasoGrupoBarra}
                               title={`${est.llenos} de ${est.total} campos exigibles`}
                             >
                               <i style={{ width: `${Math.round((est.llenos / est.total) * 100)}%` }} />
                             </span>
-                            <span className="pasoGrupoCuenta">
+                            <span className={S.pasoGrupoCuenta}>
                               {est.llenos}/{est.total}
                             </span>
                           </span>
@@ -3030,12 +3032,12 @@ function PasoCard({
                         ))}
                       </select>
                       <button
-                        className="secondaryButton compactButton pasoExport"
+                        className={S.compactButton_pasoExport_secondaryButton}
                         disabled={downloadingPath !== null || !varianteBasesSel}
                         onClick={() => void descargar(fmt, null, varianteBasesSel)}
                         type="button"
                       >
-                        {cargando ? <Loader className="spinIcon" size={14} /> : <FileText size={14} />}
+                        {cargando ? <Loader className={C.spinIcon} size={14} /> : <FileText size={14} />}
                         {cargando ? "Generando…" : `Exportar ${fmt.label} (Word)`}
                       </button>
                     </div>
@@ -3043,14 +3045,14 @@ function PasoCard({
                 }
                 return (
                   <button
-                    className="secondaryButton compactButton pasoExport"
+                    className={S.compactButton_pasoExport_secondaryButton}
                     disabled={downloadingPath !== null}
                     key={fmt.path}
                     onClick={() => (fmt.previa ? setPreviaAbierta(fmt) : void descargar(fmt))}
                     type="button"
                   >
                     {cargando ? (
-                      <Loader className="spinIcon" size={14} />
+                      <Loader className={C.spinIcon} size={14} />
                     ) : fmt.word ? (
                       <FileText size={14} />
                     ) : (
@@ -3179,7 +3181,7 @@ function PasoCard({
                 </Select>
               </label>
               <button
-                className="primaryButton compactButton"
+                className={C.compactButton_primaryButton}
                 // Deshabilitar la <option> es solo la vista: el estado puede
                 // venir ya en "hecho" de la base o de un draft previo.
                 disabled={
@@ -3837,33 +3839,33 @@ export function FasePanel({
   })();
 
   return (
-    <section className="processPanel faseUnoPanel">
-      <div className="processPanelHead">
+    <section className={C.processPanel}>
+      <div className={C.processPanelHead}>
         <ClipboardCheck size={17} />
-        <h3 className="panelTitulo">
+        <h3 className={C.panelTitulo}>
           {faseId === "F1"
             ? "Fase 1 · Actuaciones Preparatorias"
             : faseId === "F2"
               ? "Fase 2 · Selección"
               : "Fase 3 · Ejecución Contractual"}
         </h3>
-        {faseId === "F1" ? <span className="faseUnoBadge">Guía R.D. 019-2026-EF/54.01</span> : null}
+        {faseId === "F1" ? <span className={C.faseUnoBadge}>Guía R.D. 019-2026-EF/54.01</span> : null}
         {faseId === "F1" && canManage ? (
           <button
-            className="secondaryButton compactButton faseSyncBtn"
+            className={S.compactButton_faseSyncBtn_secondaryButton}
             disabled={syncing}
             onClick={() => void precargarDesdeNecesidad()}
             title="Trae de la necesidad los datos que aún falten (CMN/PAC, requerimiento, presupuesto). Solo rellena huecos: NO borra ni cambia lo que ya escribiste en el expediente."
             type="button"
           >
-            <RefreshCw className={syncing ? "spinIcon" : undefined} size={13} />
+            <RefreshCw className={syncing ? C.spinIcon : undefined} size={13} />
             {syncing ? "Trayendo datos…" : "Traer datos nuevos de la necesidad"}
           </button>
         ) : null}
         <button
           aria-controls={`fase-detalle-${faseId}`}
           aria-expanded={abierta}
-          className="panelToggle"
+          className={C.panelToggle}
           onClick={alternarPanel}
           type="button"
         >
@@ -3952,11 +3954,11 @@ export function FasePanel({
       {/* Ruta crítica: qué cerrar YA para desatascar la cuantía y, con ella, el
           resto de la fase. Va fuera del acordeón y con salto directo al paso. */}
       {rutaCritica && canManage ? (
-        <div className="faseRutaCritica" role="status">
+        <div className={S.faseRutaCritica} role="status">
           <Lightbulb size={14} />
           <span>
             <strong>Ruta crítica.</strong> {rutaCritica.texto}{" "}
-            <button className="faseRutaCriticaIr" onClick={() => setExpanded(rutaCritica.paso)} type="button">
+            <button className={S.faseRutaCriticaIr} onClick={() => setExpanded(rutaCritica.paso)} type="button">
               Ir a {rutaCritica.paso} <ChevronRight size={12} />
             </button>
           </span>
@@ -3967,8 +3969,8 @@ export function FasePanel({
           pantalla no anuncia ni el error ni la confirmación. `alert` interrumpe
           para el fallo (hay que enterarse); `status`/polite no roba el foco para
           el aviso de éxito. */}
-      {error ? <p className="formMessage errorText" role="alert">{error}</p> : null}
-      {notice ? <p className="formMessage successText" role="status" aria-live="polite">{notice}</p> : null}
+      {error ? <p className={C.errorText_formMessage} role="alert">{error}</p> : null}
+      {notice ? <p className={C.formMessage_successText} role="status" aria-live="polite">{notice}</p> : null}
 
       {/* El estado del expediente va ANTES de los pasos: ninguna de las
           contradicciones que enseña vive dentro de un paso, así que dejarlas
@@ -3988,7 +3990,7 @@ export function FasePanel({
           norma; si algo no consta, lo dice. */}
       {faseId === "F1" && canManage && !loading ? (
         <button
-          className="secondaryButton compactButton faseCopilotoBtn"
+          className={S.compactButton_faseCopilotoBtn_secondaryButton}
           onClick={() => setChatAbierto(true)}
           type="button"
         >
@@ -3997,16 +3999,16 @@ export function FasePanel({
       ) : null}
 
       {chatAbierto ? (
-        <aside className="copiloto" aria-label="Copiloto del expediente">
-          <header className="copilotoHead">
-            <span className="copilotoTitulo">
+        <aside className={C.copiloto} aria-label="Copiloto del expediente">
+          <header className={C.copilotoHead}>
+            <span className={C.copilotoTitulo}>
               <Sparkles size={15} /> Copiloto del expediente
             </span>
-            <button className="iconButton" onClick={() => setChatAbierto(false)} title="Cerrar" type="button">
+            <button className={C.iconButton} onClick={() => setChatAbierto(false)} title="Cerrar" type="button">
               <X size={16} />
             </button>
           </header>
-          <p className="copilotoSub">
+          <p className={C.copilotoSub}>
             Pregunta sobre el estado de este expediente y sobre la norma. Responde con los datos
             reales del expediente; si algo no consta, lo dice.
           </p>
@@ -4029,16 +4031,16 @@ export function FasePanel({
               disabled={chatCargando || chatPregunta.trim().length < 2}
               type="submit"
             >
-              {chatCargando ? <Loader className="spinIcon" size={14} /> : "Preguntar"}
+              {chatCargando ? <Loader className={C.spinIcon} size={14} /> : "Preguntar"}
             </button>
           </form>
-          <div className="copilotoLog">
+          <div className={C.copilotoLog}>
             {chatAnswer ? (
               <div className="mt-2.5 whitespace-pre-wrap rounded-[8px] border border-line bg-surface px-3 py-2.5 text-[12.8px] leading-[1.55] text-ink" role="status" aria-live="polite">
                 {chatAnswer}
               </div>
             ) : (
-              <p className="copilotoVacio">
+              <p className={C.copilotoVacio}>
                 Escribe una pregunta para empezar. P. ej. «¿qué falta para aprobar?» o «¿qué dice el
                 Art. 53 sobre la certificación?».
               </p>
@@ -4052,30 +4054,30 @@ export function FasePanel({
           resumen la fase de un vistazo —que es para lo que se pliega—, y las
           contradicciones de la torre son advertencias. Esconder una advertencia
           detrás de un clic es la forma segura de que nadie la lea. */}
-      <div className="faseDetalle" hidden={!abierta} id={`fase-detalle-${faseId}`}>
+      <div className={S.faseDetalle} hidden={!abierta} id={`fase-detalle-${faseId}`}>
       {loading ? (
-        <p className="sideMuted">
+        <p className={C.sideMuted}>
           <Loader size={14} /> Cargando pasos…
         </p>
       ) : faseId === "F1" ? (
-        <div className="accionGroups">
+        <div className={S.accionGroups}>
           {acciones.map((accion) => (
             <div
-              className="accionGroup"
+              className={S.accionGroup}
               key={accion.id}
               data-precondicion={accion.precondicion ? "true" : undefined}
               data-opcional={accion.opcional ? "true" : undefined}
             >
-              <div className="accionGroupHead">
+              <div className={S.accionGroupHead}>
                 <span
-                  className="accionNumeral"
+                  className={S.accionNumeral}
                   title={`Numeración de la Guía de Actuaciones Preparatorias (${accion.numeral})`}
                 >
                   {accion.numeral}
                 </span>
-                <span className="accionLabel">{accion.label}</span>
-                {accion.opcional ? <span className="accionOpcional">opcional</span> : null}
-                <span className="accionMiniProgress">
+                <span className={S.accionLabel}>{accion.label}</span>
+                {accion.opcional ? <span className={S.accionOpcional}>opcional</span> : null}
+                <span className={S.accionMiniProgress}>
                   {accion.completados}/{accion.total}
                 </span>
               </div>
@@ -4168,7 +4170,7 @@ export function FasePanel({
       </div>
 
       {toast ? (
-        <div className={`faseToast faseToast-${toast.kind}`} role="status">
+        <div className={toast.kind === "success" ? S["faseToast_faseToast-success"] : toast.kind === "error" ? S["faseToast_faseToast-error"] : S.faseToast} role="status">
           {toast.kind === "success" ? <CheckCircle2 size={15} /> : <Info size={15} />}
           <span>{toast.text}</span>
         </div>
