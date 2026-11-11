@@ -328,7 +328,7 @@ function sourceSupportsProcess(source: LegalSource, processType?: string | null)
   }
 
   const sourceText = normalizeProcedureText(
-    `${source.documentTitle} ${source.topic ?? ""} ${source.citation} ${source.excerpt}`,
+    `${source.documentTitle} ${source.topic ?? ""} ${source.citation} ${rankingText(source)}`,
   );
 
   const supportsAlias = config.aliases.some((alias) => procedureTextIncludes(sourceText, alias));
@@ -350,6 +350,16 @@ function sourceSupportsProcess(source: LegalSource, processType?: string | null)
   );
 
   return supportsAlias || supportsAnchor || Boolean(supportsRequirementRule) || supportsMatrixRequirement;
+}
+
+// El extracto llega ENTERO al modelo y a la verificación (ver lib/chunk-size.ts), pero el ranking sigue puntuando solo sus primeros
+// 1 400 caracteres, como antes. Medido al ampliar el extracto: el puntaje por coincidencia de palabras depende del largo del texto,
+// y dos copias del art. 210 (2 240 y 1 876 caracteres) pasaron a 1,00 y desplazaron al art. 209, que respondía los reajustes. Cambiar
+// lo que VE el modelo no debe cambiar lo que SE ELIGE; si algún día se quiere puntuar el texto entero, que sea una decisión aparte,
+// con su propia corrida del banco.
+const RANKING_EXCERPT_CHARS = 1400;
+function rankingText(source: Pick<LegalSource, "excerpt">) {
+  return source.excerpt.slice(0, RANKING_EXCERPT_CHARS);
 }
 
 function filterAnswerSources(sources: LegalSource[]) {
@@ -1016,7 +1026,7 @@ function evidenceQualityScore(source: LegalSource, query: string) {
   // nombrar «Ley 30225» sube la coincidencia de palabras de la ley derogada, y sin este ajuste
   // ganaba a los artículos de la vigente.
   const regimeAdjustment = regimeRankAdjustment(regimeIntentFor(query), sourceRegime(source));
-  const lexical = lexicalCoverage(query, `${source.documentTitle} ${source.topic ?? ""} ${source.excerpt}`);
+  const lexical = lexicalCoverage(query, `${source.documentTitle} ${source.topic ?? ""} ${rankingText(source)}`);
   const semantic = Math.min(Math.max(source.semanticScore, source.rerankScore), 1);
 
   return Math.max(
@@ -1124,7 +1134,7 @@ function assessSources(
   const queryTokens = tokenizeEvidenceText(options?.queryUsed ?? "");
   const evidenceText = tokenizeEvidenceText(
     sources
-      .map((source) => `${source.documentTitle} ${source.documentType} ${source.topic ?? ""} ${source.excerpt}`)
+      .map((source) => `${source.documentTitle} ${source.documentType} ${source.topic ?? ""} ${rankingText(source)}`)
       .join(" "),
   );
   const evidenceTokenSet = new Set(evidenceText);
@@ -1488,7 +1498,7 @@ export async function searchLegalSources(
   // frente a la consulta. Alimenta el rerank heuristico posterior (jerarquia +
   // articulo) via evidenceQualityScore; si falla, se conserva el orden previo.
   const rerankInputs = Array.from(new Map(combined.map((source) => [source.chunkId, source])).values()).map(
-    (source) => ({ id: source.chunkId, text: `${source.documentTitle} ${source.excerpt}` }),
+    (source) => ({ id: source.chunkId, text: `${source.documentTitle} ${rankingText(source)}` }),
   );
   const reranked = await rerankWithModel(input.query, rerankInputs);
 

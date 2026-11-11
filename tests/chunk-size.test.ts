@@ -23,4 +23,11 @@ describe("tamaño de los fragmentos", () => {
     expect(chat).toMatch(/excerpt: stripPageMarkers\(chunk\.content\)\.slice\(0, MAX_CHUNK_CHARS\)/);
     expect(chat).not.toMatch(/stripPageMarkers\(chunk\.content\)\.slice\(0, \d+\)/);
   });
+  it("el ranking puntúa el mismo texto que antes: ampliar lo que ve el modelo no cambia lo que se elige (caso real: dos copias del art. 210 desplazaban al art. 209)", () => {
+    expect(chat).toMatch(/const RANKING_EXCERPT_CHARS = 1400;/);
+    // Las líneas que puntúan (coincidencia de palabras, cobertura, reranker) leen rankingText(), nunca el extracto entero.
+    const puntuan = chat.split(/\r?\n/).filter((linea) => /lexicalCoverage\(query,/.test(linea) || /id: source\.chunkId, text:/.test(linea) || /\$\{source\.documentType\} \$\{source\.topic/.test(linea));
+    expect(puntuan.length).toBeGreaterThanOrEqual(3);
+    for (const linea of puntuan) expect(linea, linea.trim()).not.toMatch(/source\.excerpt/);
+  });
 });

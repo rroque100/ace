@@ -911,7 +911,7 @@
         }
       ],
       "intermitente": true,
-      "nota": "Defecto conocido, medido el 2026-11-11: falla 6 de 6 desde que el régimen especial (D.S. 071-2018-PCM) ya no completa las respuestas generales. Antes pasaba solo porque ese decreto traía la frase del descuento: la respuesta salía encabezada por una norma que no aplica. La causa real está en lib/legal-chat.ts (chunkToSource): el extracto se recorta a 1400 caracteres y el fragmento del art. 210 de la 32069 mide 2240, así que «deduciendo dicho monto de las valorizaciones» no llega al modelo ni a la verificación. Con el recorte en 2600 pasó 3 de 3. Queda verde con el PR que amplía el extracto."
+      "nota": "Mejorado, no resuelto. Antes del PR del extracto completo fallaba 6 de 6 (el extracto se recortaba a 1400 caracteres y el fragmento del art. 210, de 2240, perdía «deduciendo dicho monto de las valorizaciones»). Con el extracto entero pasa unas 4 de 6 veces: ahora el modelo ve la frase, pero a veces no la cita en la respuesta que sobrevive a la verificación (el art. 210 llega con 5 fuentes, menos que otras preguntas). Se quita `intermitente` cuando pase de forma estable."
     },
     {
       "id": "completitud-adelanto-diferencia-y-reajustes",
