@@ -3,6 +3,7 @@ import { Lock, ScrollText } from "lucide-react";
 import { AppShell } from "../components/app-shell";
 import { MetricsDashboard } from "../components/metrics-dashboard";
 import { getSessionUser } from "@/lib/auth";
+import { C } from "@/app/components/estilos-comunes";
 
 export default async function MetricasPage() {
   const user = await getSessionUser();
@@ -12,7 +13,7 @@ export default async function MetricasPage() {
     <AppShell
       active="metricas"
       action={
-        <Link className="secondaryButton" href="/auditoria">
+        <Link className={C.secondaryButton} href="/auditoria">
           <ScrollText size={17} />
           Ver auditoría
         </Link>
@@ -20,14 +21,14 @@ export default async function MetricasPage() {
       eyebrow="Operación"
       title="Monitoreo y métricas"
     >
-      <section className="singleWorkspace">
+      <section className={C.singleWorkspace}>
         {isAdmin ? (
           <MetricsDashboard />
         ) : (
-          <div className="emptyState">
+          <div className={C.emptyState}>
             <Lock size={20} />
             <p>El panel de monitoreo está reservado a administradores.</p>
-            <Link className="primaryButton" href="/chat">
+            <Link className={C.primaryButton} href="/chat">
               Ir al chat
             </Link>
           </div>

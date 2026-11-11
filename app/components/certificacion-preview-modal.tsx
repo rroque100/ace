@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { FileSpreadsheet, Loader } from "lucide-react";
 import type { CeldaPreview } from "@/lib/fase1-export";
 import { HojaPreview } from "./hoja-preview";
-import { ModalShell } from "./modal-shell";
+import { ModalShell, TARJETA_HOJA } from "./modal-shell";
+import { C } from "@/app/components/estilos-comunes";
 
 type Preview = { titulo: string; filas: CeldaPreview[][] };
 
@@ -53,7 +54,7 @@ export function CertificacionPreviewModal({
       acciones={
         <>
           <button
-            className="primaryButton compactButton"
+            className={C.compactButton_primaryButton}
             disabled={!preview}
             onClick={() => {
               onDescargar();
@@ -63,20 +64,20 @@ export function CertificacionPreviewModal({
           >
             <FileSpreadsheet size={14} /> Descargar Excel
           </button>
-          <button className="secondaryButton compactButton" onClick={onClose} type="button">
+          <button className={C.compactButton_secondaryButton} onClick={onClose} type="button">
             Volver a editar
           </button>
         </>
       }
-      claseTarjeta="certificacionPreview"
+      claseTarjeta={TARJETA_HOJA}
       onClose={onClose}
       titulo="Vista previa · Solicitud de Certificación"
     >
       {error ? (
         <p className="formError">{error}</p>
       ) : !preview ? (
-        <p className="anexo1PreviewCargando">
-          <Loader className="spinIcon" size={14} /> Generando la vista previa…
+        <p className={C.anexo1PreviewCargando}>
+          <Loader className={C.spinIcon} size={14} /> Generando la vista previa…
         </p>
       ) : (
         <section>

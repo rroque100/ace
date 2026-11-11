@@ -12,6 +12,7 @@ import {
 import type { Personal } from "@/lib/personal";
 import { PersonaPicker } from "./persona-picker";
 import { PROV_QUITAR, PROV_TABLA, PROV_VACIA } from "./tabla-editor-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 type UsuarioRol = {
   id: string;
@@ -377,7 +378,7 @@ export function EvaluadoresEditor({
               </select>
             </label>
           ) : null}
-          <button className="secondaryButton compactButton" onClick={agregarManual} type="button">
+          <button className={C.compactButton_secondaryButton} onClick={agregarManual} type="button">
             <Plus size={13} /> Añadir del padrón
           </button>
         </div>

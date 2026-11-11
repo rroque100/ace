@@ -1,10 +1,11 @@
 "use client";
 
+
 import { useEffect, useState } from "react";
 import type { DocumentSearchFilters } from "@/lib/document-search";
 import { documentTypeLabel } from "@/lib/legal-taxonomy";
-
 import { S } from "./search-discovery-estilos";
+
 type Suggestion = { documentId: string; title: string; documentType: string };
 type Discovery = { original: string; documents: Suggestion[]; correction: string | null };
 

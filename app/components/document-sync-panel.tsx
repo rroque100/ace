@@ -2,6 +2,9 @@
 import { useEffect, useState, useCallback } from "react";
 import { OFFICIAL_CORPUS_TYPES } from "@/lib/official-corpus";
 import { syncStateLabels } from "@/lib/document-sync-policy";
+import { S } from "./document-sync-panel-estilos";
+import { C } from "@/app/components/estilos-comunes";
+import { cn } from "@/lib/utils";
 type Config = {
   enabled: boolean;
   document_types: string[];
@@ -167,7 +170,7 @@ function SourceRule({
           {source.config.last_error}
         </p>
       )}
-      <button className="secondaryButton mt-2" disabled={busy}>
+      <button className={cn(C.secondaryButton, "mt-2")} disabled={busy}>
         Guardar fuente
       </button>
     </form>
@@ -233,7 +236,7 @@ export function DocumentSyncPanel() {
   }
   return (
     <section
-      className="documentSyncPanel tw my-4 rounded-2xl border border-brand/20 bg-panel p-4 sm:p-6"
+      className={cn(S.documentSyncPanel, "tw my-4 rounded-2xl border border-brand/20 bg-panel p-4 sm:p-6")}
       aria-labelledby="document-sync-title"
     >
       <p className="text-xs font-semibold uppercase tracking-wide text-brand-dark">
@@ -315,27 +318,27 @@ export function DocumentSyncPanel() {
                   className="ml-2 w-20 rounded-lg border p-2"
                 />
               </label>
-              <button disabled={busy} className="secondaryButton">
+              <button disabled={busy} className={C.secondaryButton}>
                 Guardar programación
               </button>
             </form>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
-                className="primaryButton"
+                className={C.primaryButton}
                 disabled={busy || !data.settings.enabled}
                 onClick={() => void action({ action: "run" })}
               >
                 Revisar y continuar cola
               </button>
               <button
-                className="secondaryButton"
+                className={C.secondaryButton}
                 disabled={busy}
                 onClick={() => void action({ action: "resume" })}
               >
                 Reintentar tras restablecer IA
               </button>
               <button
-                className="secondaryButton"
+                className={C.secondaryButton}
                 disabled={busy}
                 onClick={() => void action({ action: "adopt" })}
               >

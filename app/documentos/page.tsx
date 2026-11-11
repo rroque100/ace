@@ -3,6 +3,7 @@ import { Bot, Lock } from "lucide-react";
 import { AppShell } from "../components/app-shell";
 import { DocumentUpload } from "../components/document-upload";
 import { getSessionUser } from "@/lib/auth";
+import { C } from "@/app/components/estilos-comunes";
 
 export default async function DocumentosPage() {
   const user = await getSessionUser();
@@ -12,7 +13,7 @@ export default async function DocumentosPage() {
     <AppShell
       active="documentos"
       action={
-        <Link className="secondaryButton" href="/chat">
+        <Link className={C.secondaryButton} href="/chat">
           <Bot size={17} />
           Ir al chat
         </Link>
@@ -20,18 +21,18 @@ export default async function DocumentosPage() {
       eyebrow="Base documental"
       title="Carga, procesamiento e indexacion de PDFs"
     >
-      <section className="singleWorkspace">
+      <section className={C.singleWorkspace}>
         {canManage ? (
           <DocumentUpload />
         ) : (
-          <div className="emptyState">
+          <div className={C.emptyState}>
             <Lock size={20} />
             <p>
               La gestión del corpus normativo (carga, reindexado y borrado) requiere rol DEC o
               administrador. Puedes consultar todos los documentos indexados desde el
               chat y la busqueda.
             </p>
-            <Link className="primaryButton" href="/busqueda">
+            <Link className={C.primaryButton} href="/busqueda">
               Ir a Consultas
             </Link>
           </div>

@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { CheckSquare, FileSpreadsheet, Loader } from "lucide-react";
 import type { CeldaPreview } from "@/lib/fase1-export";
 import { HojaPreview } from "./hoja-preview";
-import { ModalShell } from "./modal-shell";
+import { ModalShell, TARJETA_HOJA } from "./modal-shell";
+import { S } from "./anexo1-preview-modal-estilos";
+import { C } from "@/app/components/estilos-comunes";
 
 type Preview = {
   hoja: { titulo: string; filas: CeldaPreview[][] };
@@ -61,7 +63,7 @@ export function Anexo1PreviewModal({
       acciones={
         <>
           <button
-            className="primaryButton compactButton"
+            className={C.compactButton_primaryButton}
             disabled={!preview}
             onClick={() => {
               onDescargar();
@@ -71,20 +73,20 @@ export function Anexo1PreviewModal({
           >
             <FileSpreadsheet size={14} /> Descargar Excel
           </button>
-          <button className="secondaryButton compactButton" onClick={onClose} type="button">
+          <button className={C.compactButton_secondaryButton} onClick={onClose} type="button">
             Volver a editar
           </button>
         </>
       }
-      claseTarjeta="anexo1Preview"
+      claseTarjeta={TARJETA_HOJA}
       onClose={onClose}
       titulo="Vista previa · Anexo N° 1"
     >
           {error ? (
             <p className="formError">{error}</p>
           ) : !preview ? (
-            <p className="anexo1PreviewCargando">
-              <Loader className="spinIcon" size={14} /> Generando la vista previa…
+            <p className={C.anexo1PreviewCargando}>
+              <Loader className={C.spinIcon} size={14} /> Generando la vista previa…
             </p>
           ) : (
             <>
@@ -96,12 +98,12 @@ export function Anexo1PreviewModal({
               <section>
                 <h4>Casillas que se marcarán</h4>
                 {preview.marcas.length === 0 ? (
-                  <p className="anexo1PreviewVacio">
+                  <p className={C.anexo1PreviewVacio}>
                     Ninguna. Revisa el nivel de interacción y las fuentes o herramientas en A5: el
                     formato saldría sin una sola marca.
                   </p>
                 ) : (
-                  <ul className="anexo1PreviewMarcas">
+                  <ul className={C.anexo1PreviewMarcas}>
                     {preview.marcas.map((m) => (
                       <li key={m.celda}>
                         <CheckSquare size={13} /> {m.etiqueta}
@@ -114,17 +116,17 @@ export function Anexo1PreviewModal({
 
               <section>
                 <h4>Sustento · INDAGACIÓN</h4>
-                <pre className="anexo1PreviewTexto">{preview.sustentoIndagacion || "(vacío)"}</pre>
+                <pre className={S.anexo1PreviewTexto}>{preview.sustentoIndagacion || "(vacío)"}</pre>
               </section>
 
               <section>
                 <h4>Sustento · CONSULTA AL MERCADO</h4>
-                <pre className="anexo1PreviewTexto">{preview.sustentoConsulta || "(vacío)"}</pre>
+                <pre className={S.anexo1PreviewTexto}>{preview.sustentoConsulta || "(vacío)"}</pre>
               </section>
 
               <section>
                 <h4>Pie</h4>
-                <p className="anexo1PreviewPie">
+                <p className={S.anexo1PreviewPie}>
                   Fecha de elaboración: <strong>{preview.fecha || "—"}</strong>
                   <br />
                   Responsable de la DEC: <strong>{preview.responsable || "— sin registrar —"}</strong>

@@ -54,9 +54,9 @@ import {
 } from "@/lib/legal-taxonomy";
 import { SaveButton } from "./save-button";
 import { processLabelFromOptions, useSettingsCatalog, withBlankProcessOption } from "./use-settings-catalog";
-
 import { S } from "./legal-chat-estilos";
-import { cn } from "@/lib/utils";
+import { C } from "@/app/components/estilos-comunes";
+
 const chatWideQuery = "(min-width: 1101px)";
 function subscribeChatViewport(callback: () => void) {
   const query = window.matchMedia(chatWideQuery);
@@ -420,7 +420,7 @@ function renderInlineWithSources(
         nodes.push(
           <button
             aria-label={`Abrir fuente ${validReferences.map((reference) => reference.number).join(", ")}`}
-            className="sourceRefButton"
+            className={C.sourceRefButton}
             key={`ref-${index}`}
             onClick={() => onOpenSources(validReferences)}
             type="button"
@@ -434,7 +434,7 @@ function renderInlineWithSources(
       for (const missingNumber of missingNumbers) {
         nodes.push(
           <span
-            className="sourceRefMissing"
+            className={C.sourceRefMissing}
             key={`missing-${index}-${missingNumber}`}
             title="Fuente citada no encontrada entre las fuentes recuperadas"
           >
@@ -462,12 +462,12 @@ function SourceModalReference({ reference }: { reference: SourceReference }) {
   const showFullExcerpt = snippet.trim() !== cleanExcerpt.trim();
 
   return (
-    <article className="sourceModalReference">
-      <div className="sourceModalReferenceHeader">
+    <article className={C.sourceModalReference}>
+      <div className={C.sourceModalReferenceHeader}>
         <strong>Fuente {reference.number}</strong>
         <span>{reference.source.documentTitle}</span>
       </div>
-      <div className="sourceModalMeta">
+      <div className={C.sourceModalMeta}>
         {reference.source.articleId ? <span>{reference.source.bodyTitle??"Cuerpo normativo sin identificar"} · {reference.source.version??"Versión sin registrar"}</span> : null}
         {reference.source.selectionOrigin ? <span>{reference.source.selectionOrigin==="selected"?"Fuente de la selección inicial":"Fuente adicional"}</span> : null}
         <span>{reference.source.documentType}</span>
@@ -494,7 +494,7 @@ function SourceModalReference({ reference }: { reference: SourceReference }) {
       <LegalValidityBadge value={reference.source.vigencia} status={reference.source.status} documentId={reference.source.documentId} articleId={reference.source.articleId} />
 
       {hits > 0 ? (
-        <div className="sourceQuote">
+        <div className={C.sourceQuote}>
           <Quote size={17} />
           <div>
             <small className={S.sourceQuoteLabel}>Relacionado con esta afirmación</small>
@@ -504,7 +504,7 @@ function SourceModalReference({ reference }: { reference: SourceReference }) {
           </div>
         </div>
       ) : (
-        <div className={cn("sourceQuote", S.sourceQuoteWeak)}>
+        <div className={S.sourceQuote_sourceQuoteWeak}>
           <AlertTriangle size={16} />
           <p>
             Esta fuente no contiene texto directamente relacionado con esta afirmación. Revisa el
@@ -520,9 +520,9 @@ function SourceModalReference({ reference }: { reference: SourceReference }) {
         </details>
       ) : null}
 
-      <div className="sourceActions">
+      <div className={C.sourceActions}>
       <a
-        className="secondaryButton compactButton"
+        className={C.compactButton_secondaryButton}
         href={documentPdfUrl(reference.source)}
         rel="noreferrer"
         target="_blank"
@@ -532,8 +532,8 @@ function SourceModalReference({ reference }: { reference: SourceReference }) {
           ? `Abrir PDF en página ${reference.source.pageStart}`
           : "Abrir PDF"}
       </a>
-      <Link className="secondaryButton compactButton" href={legalCenterHref("normas", { documentId: reference.source.documentId, documentType: reference.source.documentType, article: reference.source.article,articleId:reference.source.articleId,bodyId:reference.source.bodyId })}>Ver en Normativa</Link>
-      <Link className="secondaryButton compactButton" href={legalCenterHref("busqueda", { documentId: reference.source.documentId, documentType: reference.source.documentType })}>Buscar en este documento</Link>
+      <Link className={C.compactButton_secondaryButton} href={legalCenterHref("normas", { documentId: reference.source.documentId, documentType: reference.source.documentType, article: reference.source.article,articleId:reference.source.articleId,bodyId:reference.source.bodyId })}>Ver en Normativa</Link>
+      <Link className={C.compactButton_secondaryButton} href={legalCenterHref("busqueda", { documentId: reference.source.documentId, documentType: reference.source.documentType })}>Buscar en este documento</Link>
       </div>
     </article>
   );
@@ -600,7 +600,7 @@ function AnswerContent({
 
     if (/^[-*]\s+/.test(line)) {
       nodes.push(
-        <div className="answerBullet" key={`b-${i}`}>
+        <div className={C.answerBullet} key={`b-${i}`}>
           <span aria-hidden="true">•</span>
           <p>{renderInlineWithSources(line.replace(/^[-*]\s+/, ""), sources, onOpenSources)}</p>
         </div>,
@@ -625,7 +625,7 @@ function AnswerContent({
     i += 1;
   }
 
-  return <div className="answerContent">{nodes}</div>;
+  return <div className={C.answerContent}>{nodes}</div>;
 }
 
 function ReviewedAnswerContent({ content, review, sources, onOpenSources }: {
@@ -693,13 +693,13 @@ function AnswerUseCard({
       : "";
 
   return (
-    <div className={`${S.answerUseCard}${review?.presentation ? " reviewSummaryCard" : ""}`} data-tone={status.tone}>
+    <div className={`${S.answerUseCard}${review?.presentation ? (" " + S.reviewSummaryCard) : ""}`} data-tone={status.tone}>
       <div>
         <strong>{status.label}</strong>
         {!review?.presentation ? <span>{status.detail}</span> : null}
       </div>
       {assessment?.selection ? <p role="status">Fuentes iniciales recuperadas: {assessment.selection.recovered} de {assessment.selection.requested}.{assessment.selection.missing.length?` ${assessment.selection.missing.length} sin pasajes recuperados.`:""}{assessment.selection.failed.length?` Falló la consulta de ${assessment.selection.failed.length}; reintenta antes de concluir que falta evidencia.`:""}</p> : null}
-      {review?.presentation ? <p className="reviewApplicability">{reviewApplicability(review)}</p> : null}
+      {review?.presentation ? <p className={S.reviewApplicability}>{reviewApplicability(review)}</p> : null}
       {signalWarnings.length ? <ul className={S.answerUseWarnings} aria-label="Qué falta en esta respuesta">{signalWarnings.map(warning => <li key={warning}>{warning}</li>)}</ul> : null}
       {!review?.presentation ? <p className={S.chatPlainEvidence}>Comprueba la versión de las normas y su aplicación temporal al caso.</p> : null}
       {review && (review.claims.length > 0 || technicalNotes.length > 0 || Boolean(assessment)) ? <details className={S.chatTechnicalDetails}>
@@ -729,12 +729,12 @@ function AnswerUseCard({
         <small>Estas medidas no indican exactitud jurídica.</small>
       </details> : null}
       <div className={S.answerUseActions}>
-        <Link className="secondaryButton compactButton" href={buildSearchUrl(message, filters)}>
+        <Link className={C.compactButton_secondaryButton} href={buildSearchUrl(message, filters)}>
           <Search size={14} />
           Buscar más información
         </Link>
         {status.tone === "bad" ? (
-          <Link className="secondaryButton compactButton" href="/validar">
+          <Link className={C.compactButton_secondaryButton} href="/validar">
             <ShieldCheck size={14} />
             Revisar documentos disponibles
           </Link>
@@ -781,7 +781,7 @@ function MessageEvidence({
           </small>
           <CoverageGrid coverage={assessment.coverage} />
           {!assessment.evidenceReview?.presentation && assessment.evidenceWarnings?.length ? (
-            <div className="warningList">
+            <div className={C.warningList}>
               <AlertTriangle size={15} />
               <span>{assessment.evidenceWarnings.join(" ")}</span>
             </div>
@@ -790,7 +790,7 @@ function MessageEvidence({
       ) : null}
 
       {groupSourcesByDocument(sources).map(({ document, sources: documentSources }, index) => (
-        <article className="evidenceCard" key={document.documentId}>
+        <article className={C.evidenceCard} key={document.documentId}>
           <span>Fuente {index + 1}</span>
           <strong>{document.documentTitle}</strong>
           <small>
@@ -812,14 +812,14 @@ function MessageEvidence({
                 <p>{stripPageMarkers(source.excerpt)}</p>
                 <div className={S.evidenceCardActions}>
                   <button
-                    className="secondaryButton compactButton"
+                    className={C.compactButton_secondaryButton}
                     onClick={() => onOpenSources([reference])}
                     type="button"
                   >
                     <Quote size={14} />
                     Ver relacionado
                   </button>
-                  <a className="sourceLink" href={documentPdfUrl(source)} rel="noreferrer" target="_blank">
+                  <a className={C.sourceLink} href={documentPdfUrl(source)} rel="noreferrer" target="_blank">
                     <ExternalLink size={14} />
                     {source.pageStart ? `Página ${source.pageStart}` : "Abrir PDF"}
                   </a>
@@ -1431,7 +1431,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
                       <AlertTriangle size={15} />
                       <span>{message.error}</span>
                       {message.questionText ? (
-                        <button className="secondaryButton compactButton" onClick={() => retry(message)} type="button">
+                        <button className={C.compactButton_secondaryButton} onClick={() => retry(message)} type="button">
                           <RotateCcw size={14} />
                           Reintentar
                         </button>
@@ -1451,17 +1451,17 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
                     </div>
                   ) : null}
 
-                  {message.caseDocuments?.length ? <section className="legalWorkspacePanel" aria-label="Originales de los documentos del caso"><strong>Documentos de tu caso</strong><ul className="legalWorkspaceHistory">{message.caseDocuments.map((document,index)=><li key={document.id}><a href={`/api/chat/attachments/${document.id}?sessionId=${document.sessionId}`} target="_blank" rel="noreferrer">[C{index+1}] {document.name}</a><small>{document.partial?"Lectura parcial · revisar":"Texto extraído · revisar"}</small></li>)}</ul></section> : null}
+                  {message.caseDocuments?.length ? <section className={C.legalWorkspacePanel} aria-label="Originales de los documentos del caso"><strong>Documentos de tu caso</strong><ul className={C.legalWorkspaceHistory}>{message.caseDocuments.map((document,index)=><li key={document.id}><a href={`/api/chat/attachments/${document.id}?sessionId=${document.sessionId}`} target="_blank" rel="noreferrer">[C{index+1}] {document.name}</a><small>{document.partial?"Lectura parcial · revisar":"Texto extraído · revisar"}</small></li>)}</ul></section> : null}
                   {!message.streaming && !message.error ? (
                     <MessageEvidence message={message} onOpenSources={(references) => setSelectedReferences(references)} />
                   ) : null}
 
-                  {!message.streaming && message.telemetry && !esRespuestaFija(message.model) ? <details className="legalWorkspacePanel"><summary>Detalles de esta respuesta</summary><p>Proveedor: {message.telemetry.provider} · Modelo: {message.telemetry.model}</p><p>Recuperación: {(message.telemetry.retrievalMs/1000).toFixed(1)} s · Respuesta: {(message.telemetry.totalMs/1000).toFixed(1)} s · {message.telemetry.officialSources} fuentes oficiales · {message.telemetry.caseDocuments} documentos del caso</p><small>{message.telemetry.promptVersion} · Coste no disponible. Estos datos no miden exactitud jurídica.</small></details> : null}
+                  {!message.streaming && message.telemetry && !esRespuestaFija(message.model) ? <details className={C.legalWorkspacePanel}><summary>Detalles de esta respuesta</summary><p>Proveedor: {message.telemetry.provider} · Modelo: {message.telemetry.model}</p><p>Recuperación: {(message.telemetry.retrievalMs/1000).toFixed(1)} s · Respuesta: {(message.telemetry.totalMs/1000).toFixed(1)} s · {message.telemetry.officialSources} fuentes oficiales · {message.telemetry.caseDocuments} documentos del caso</p><small>{message.telemetry.promptVersion} · Coste no disponible. Estos datos no miden exactitud jurídica.</small></details> : null}
                   {!message.streaming && !message.error && message.content ? (
                     <div className={S.responseActions}>
                       <small className={S.responseActionsHint}>Acciones sobre esta respuesta</small>
                       <button
-                        className="responseActionButton compactAction"
+                        className={C.compactAction_responseActionButton}
                         onClick={() => void copyMessage(message)}
                         title="Copia solo el texto de la respuesta"
                         type="button"
@@ -1471,7 +1471,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
                       </button>
                       <details className={S.chatMoreActions}><summary>Más acciones</summary><div className={S.chatMoreActionsBody}>
                       <button
-                        className="responseActionButton"
+                        className={C.responseActionButton}
                         onClick={() => void updateAssistantMessage(message, "save_note", buildAutomaticNote(message))}
                         title="Guarda pregunta, respuesta y fuentes como nota automatica"
                         type="button"
@@ -1480,7 +1480,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
                         {message.note ? "Nota guardada" : "Nota rápida"}
                       </button>
                       <button
-                        className="responseActionButton compactAction"
+                        className={C.compactAction_responseActionButton}
                         onClick={() => void copyMessageWithSources(message)}
                         title="Copia la respuesta junto con las citas recuperadas"
                         type="button"
@@ -1491,7 +1491,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
                       {message.persistedId?<ChatWorkNote messageId={message.persistedId}/>:null}
                       <ChatFeedback value={message.feedback} onSubmit={async(action,reason,note)=>Boolean(await updateAssistantMessage(message,action,note,reason))}/>
                       <button
-                        className="responseActionButton compactAction"
+                        className={C.compactAction_responseActionButton}
                         onClick={() => exportMessage(message)}
                         title="Exportar la respuesta con pregunta, confianza y fuentes a Word"
                         type="button"
@@ -1538,38 +1538,38 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
           </div>
         ))}
 
-        {error ? <p className="formMessage errorText">{error}</p> : null}
+        {error ? <p className={C.errorText_formMessage}>{error}</p> : null}
         <div ref={timelineEndRef} aria-hidden="true" />
       </div>
   );
 
   return (
-    <div className={cn(S.legalTool, "chatRedesign", "chatAccessible")}>
+    <div className={S.chatAccessible_chatRedesign_legalTool}>
       <LegalCenterNav active="chat" filters={{ ...currentFilterValues, ...extendedFilters }} />
-      {sourceSelection.selectedDocumentIds.length ? <p className="normScopeNote" role="status">{sourceSelection.selectedDocumentIds.length} fuentes iniciales · {sourceSelection.expandCorpus?"Se permiten fuentes adicionales, identificadas por separado.":"Consulta limitada a la selección."} <button type="button" className="secondaryButton compactButton" onClick={()=>{setSourceSelection({selectedDocumentIds:[],expandCorpus:false});setDocumentIds([]);}}>Quitar selección inicial</button></p> : null}
-      <div className="chatUtilityRow"><LegalChatRecent /><span>Tu historial y los archivos del caso son privados.</span></div>
-      {continuity.notice?<p className="normScopeNote" role="status">{continuity.notice}</p>:null}
+      {sourceSelection.selectedDocumentIds.length ? <p className={C.normScopeNote} role="status">{sourceSelection.selectedDocumentIds.length} fuentes iniciales · {sourceSelection.expandCorpus?"Se permiten fuentes adicionales, identificadas por separado.":"Consulta limitada a la selección."} <button type="button" className={C.compactButton_secondaryButton} onClick={()=>{setSourceSelection({selectedDocumentIds:[],expandCorpus:false});setDocumentIds([]);}}>Quitar selección inicial</button></p> : null}
+      <div className={S.chatUtilityRow}><LegalChatRecent /><span>Tu historial y los archivos del caso son privados.</span></div>
+      {continuity.notice?<p className={C.normScopeNote} role="status">{continuity.notice}</p>:null}
       <div className={S.chatReadingLayout}><div className={S.chatMainColumn}>
-      <header className="chatHeader">
-        <div className="chatHeaderTitle">
+      <header className={S.chatHeader}>
+        <div className={S.chatHeaderTitle}>
           <div className={S.legalToolIcon}>
             <ShieldCheck size={22} />
           </div>
           <div>
-            <p className="eyebrow">Consulta legal</p>
+            <p className={C.eyebrow}>Consulta legal</p>
             <h2>Conversemos sobre tu consulta</h2>
             <p>Escribe tu duda. Revisa la respuesta y las normas que la sustentan.</p>
           </div>
         </div>
-        <button className="secondaryButton compactButton" disabled={loadingSession || isStreaming} onClick={resetChat} type="button">
+        <button className={C.compactButton_secondaryButton} disabled={loadingSession || isStreaming} onClick={resetChat} type="button">
           <RotateCcw size={16} />
           Nueva consulta
         </button>
       </header>
 
       <div className={S.chatContextBar}>
-        <details className={S.chatStyleDisclosure}><summary>Personalizar respuesta</summary><div className="styleSelectors">
-          <span className="styleSelectorsTitle" title="Cómo quieres que te responda (opcional)">
+        <details className={S.chatStyleDisclosure}><summary>Personalizar respuesta</summary><div className={C.styleSelectors}>
+          <span className={C.styleSelectorsTitle} title="Cómo quieres que te responda (opcional)">
             Estilo de respuesta
           </span>
           {/* Ajustes de la respuesta, no pestañas: no cambian de panel, cambian
@@ -1622,7 +1622,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
           </button>
 
           {showFilters ? (
-            <div className={S.filterPopover} data-filter-popover>
+            <div className={S.filterPopover}>
               <p>Opcional. Limita los documentos que se consultarán; puedes preguntar sin completar estos campos.</p>
               <ExtendedLegalFilterControls value={extendedFilters} onChange={value => { setExtendedFilters(value); if(value.documentTypes?.length) setDocumentType(""); if(value.years?.length) setYear(""); }} />
               <div className={S.filterPopoverGrid}>
@@ -1664,11 +1664,11 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
                 </label>
               </div>
               <div className={S.filterPopoverActions}>
-                <button className="secondaryButton compactButton" onClick={clearFilters} type="button">
+                <button className={C.compactButton_secondaryButton} onClick={clearFilters} type="button">
                   <RotateCcw size={14} />
                   Limpiar
                 </button>
-                <button className="primaryButton compactButton" onClick={() => setShowFilters(false)} type="button">
+                <button className={C.compactButton_primaryButton} onClick={() => setShowFilters(false)} type="button">
                   Aplicar
                 </button>
               </div>
@@ -1679,7 +1679,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
 
       {hasConversation ? conversation : null}
 
-      <form ref={composerDockRef} className={`${S.chatComposerBar}${hasConversation ? " chatComposerDock" : ""}${hasConversation&&!composerFocused&&!question.trim()&&!isStreaming?" chatComposerCompact":""}`} onFocusCapture={()=>setComposerFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setComposerFocused(false);}} onSubmit={submitQuestion}>
+      <form ref={composerDockRef} className={`${S.chatComposerBar}${hasConversation ? (" " + S.chatComposerDock) : ""}${hasConversation&&!composerFocused&&!question.trim()&&!isStreaming?(" " + S.chatComposerCompact):""}`} onFocusCapture={()=>setComposerFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setComposerFocused(false);}} onSubmit={submitQuestion}>
         <label className={S.chatQuestionLabel} htmlFor="legal-chat-question">¿Qué necesitas resolver?</label>
         <textarea
           id="legal-chat-question"
@@ -1704,12 +1704,12 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
         <div className={S.chatComposerActions}>
           <VoiceDictation onInsert={insertDictation} onAfterInsert={focusComposer} disabled={isStreaming || loadingSession} />
           {isStreaming ? (
-            <button className={cn("secondaryButton", S.stopButton)} onClick={stopStreaming} type="button">
+            <button className={S.secondaryButton_stopButton} onClick={stopStreaming} type="button">
               <Square size={16} />
               Detener
             </button>
           ) : (
-            <button className={cn("primaryButton", S.sendButton)} disabled={!canSubmit} type="submit">
+            <button className={S.primaryButton_sendButton} disabled={!canSubmit} type="submit">
               <Send size={18} />
               Enviar consulta
             </button>
@@ -1717,7 +1717,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
         </div>
         <small id="chat-question-help" className={S.chatQuestionHelp}>Enter para enviar · Mayús + Enter para otra línea. Comprueba las normas antes de tomar una decisión.</small>
       </form>
-      <div className="chatComposeTools">
+      <div className={S.chatComposeTools}>
       <CaseAttachments sessionId={sessionId} onSession={adoptSession} onBusy={setAttachmentsBusy} selected={attachmentIds} onChange={setAttachmentIds} disabled={isStreaming || loadingSession} />
       <section className={S.chatCaseContext} aria-label="Contexto del caso">
         {caseProfile ? (
@@ -1727,7 +1727,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
               <span>{describeProfile(caseProfile)}</span>
               <small>{describeProfileAge(caseProfile, profileNow)}{isStaleProfile(caseProfile, profileNow) ? " · comprueba que sigue siendo tu caso" : " · se aplica a tus consultas"}</small>
             </div>
-            <button className="secondaryButton compactButton" type="button" onClick={dropCaseProfile} disabled={isStreaming || loadingSession}>Quitar</button>
+            <button className={C.compactButton_secondaryButton} type="button" onClick={dropCaseProfile} disabled={isStreaming || loadingSession}>Quitar</button>
           </div>
         ) : null}
         <details>
@@ -1762,7 +1762,7 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
             </div>
           </fieldset>
           <div className={S.caseProfileActions}>
-            <button className="secondaryButton compactButton" type="button" onClick={() => saveCaseProfile(caseContext)}
+            <button className={C.compactButton_secondaryButton} type="button" onClick={() => saveCaseProfile(caseContext)}
               disabled={isStreaming || loadingSession || isEmptyCommonContext(caseContext) || Boolean(caseProfile && matchesProfile(caseContext, caseProfile))}>
               {caseProfile && matchesProfile(caseContext, caseProfile) ? "Caso activo guardado" : "Guardar como caso activo"}
             </button>
@@ -1778,15 +1778,15 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
       <aside className={S.chatNormsRail} aria-label="Normas de la última respuesta">
         <details open={wideChat || undefined}><summary><FileText size={18} /> Normas de la respuesta</summary>
           <p>Abre una norma para comprobar el fragmento y acceder al PDF.</p>
-          {(() => { const latest = [...messages].reverse().find(item => item.role === "assistant" && !item.streaming); const sources = latest?.sources ?? []; return sources.length ? groupSourcesByDocument(sources).map(({document, sources: related}) => <button type="button" className={S.chatNormCard} key={document.documentId} onClick={() => setSelectedReferences(related.map(source => ({number:sources.indexOf(source)+1,source,paragraphText:latest?.questionText ?? ""})))}><FileText size={18} /><span><strong>{document.documentTitle}</strong><small>{consultedFragments(related.length)} · Revisar norma</small></span></button>) : <div className="chatNormsEmpty"><ShieldCheck size={26} /><strong>Aquí podrás comprobar las normas</strong><span>Después de consultar, verás los documentos encontrados. Si no hay evidencia suficiente, ACE debe indicarlo.</span></div>; })()}
+          {(() => { const latest = [...messages].reverse().find(item => item.role === "assistant" && !item.streaming); const sources = latest?.sources ?? []; return sources.length ? groupSourcesByDocument(sources).map(({document, sources: related}) => <button type="button" className={S.chatNormCard} key={document.documentId} onClick={() => setSelectedReferences(related.map(source => ({number:sources.indexOf(source)+1,source,paragraphText:latest?.questionText ?? ""})))}><FileText size={18} /><span><strong>{document.documentTitle}</strong><small>{consultedFragments(related.length)} · Revisar norma</small></span></button>) : <div className={S.chatNormsEmpty}><ShieldCheck size={26} /><strong>Aquí podrás comprobar las normas</strong><span>Después de consultar, verás los documentos encontrados. Si no hay evidencia suficiente, ACE debe indicarlo.</span></div>; })()}
           <p className={S.chatRailNote}>Los archivos que adjuntas son documentos del caso; no acreditan una regla jurídica.</p>
         </details>
       </aside></div>
 
       <Dialog.Root open={Boolean(selectedReferences)} onOpenChange={(open) => !open && setSelectedReferences(null)}>
         <Dialog.Portal>
-          <Dialog.Overlay className="dialogOverlay" />
-          <Dialog.Content className={cn("sourceModal", S.chatSourceSheet)}>
+          <Dialog.Overlay className={C.dialogOverlay} />
+          <Dialog.Content className={S.chatSourceSheet_sourceModal}>
             <Dialog.Title>
               {selectedReferences && selectedReferences.length > 1
                 ? `Fuentes ${selectedReferences.map((reference) => reference.number).join(", ")}`
@@ -1795,12 +1795,12 @@ function LegalChatSession({ownerId,onAdopt}:{ownerId:string;onAdopt:(id:string|n
             <Dialog.Description>Revisa el texto original, su ubicación y el PDF antes de usar esta información.</Dialog.Description>
             <Dialog.Close className={S.chatSourceClose} aria-label="Cerrar normas y volver al chat"><X size={20} /></Dialog.Close>
             {selectedReferences ? (
-              <div className="sourceModalBody">
+              <div className={C.sourceModalBody}>
                 {selectedReferences.map((reference) => (
                   <SourceModalReference key={`${reference.number}-${reference.source.chunkId}`} reference={reference} />
                 ))}
-                <div className="dialogActions">
-                  <Dialog.Close className="primaryButton" type="button">
+                <div className={C.dialogActions}>
+                  <Dialog.Close className={C.primaryButton} type="button">
                     Entendido
                   </Dialog.Close>
                 </div>

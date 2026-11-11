@@ -77,6 +77,47 @@ Los primitivos ya existen en `app/components/ui` (`Button`, `buttonClasses`, `Ca
 
 ---
 
+## Ejecución global (2026-11-01): las Fases 2 a 6 en una sola pasada
+
+Migrar componente a componente deja, en un mismo elemento, utilidades de una clase y CSS heredado de otra, y la capa gana
+siempre a la hoja: la cascada que decidían la especificidad y el orden se pierde. Por eso lo que quedaba (≈740 clases en 122
+ficheros, 137 compartidas) se migró de una vez con `node scripts/migrar-a-tailwind.mjs --todo`, que resuelve juntas las
+clases de cada elemento. Resultado:
+
+- **No queda CSS de componente.** `styles.css`, `legal-workspace.css`, `exam-ui.css`, `expedientes-archivo.css` y los otros
+  cuatro CSS pequeños desaparecen; lo que sobrevive (tokens, resets de elementos, keyframes) está en `app/base.css`
+  (≈650 líneas), importado en la capa `legacy` desde `tailwind.css`.
+- Estilos por componente en `x-estilos.ts` (`S`); los de varios componentes en `estilos-comunes.ts` (`C`).
+- Los `style={{}}` en línea ya bajaron a 72 (Contratos se migró a mano en paralelo); quedan los dinámicos y el trinquete
+  los sigue contando.
+
+Lo que la herramienta resuelve sola, y por qué (cada punto fue un fallo real al comparar con el original):
+
+1. **Marcadores.** Si una utilidad nombra otra clase (`[.padre_&]:p-5`, `[&_.hijo]:flex`) o el código la busca por nombre,
+   esa clase sigue en el DOM como palabra suelta de su entrada.
+2. **Clases de estado.** `compactSearchIntro`, `mobileOpen`… solo están a veces: no se pueden dar por siempre presentes al
+   fundir `.estado .hijo`. Se detectan por ir tras `?`, `&&` o `||`.
+3. **Ruta de antecesores.** En una regla con descendiente (`.a .b input`) se conserva la ruta completa: la especificidad decide
+   contra otra clase que apunte al mismo `input`.
+4. **Capas.** Lo que venía de CSS sin capa lleva `!` (ganaba a las utilidades); `@container` se escribe `@max-[Npx]`, que
+   Tailwind ordena por tamaño (la forma arbitraria se ordena como texto y rompe la cascada entre rangos).
+5. **Reset de `.tw`.** `.tw button { background:none; color:inherit; font:inherit }` ganaba a `styles.css` en botones y campos:
+   esas declaraciones se descartan según la etiqueta del elemento (como ya se hacía con los bordes).
+7. **Fuera de `.tw`.** El menú, la barra superior y los lanzadores del asistente no están dentro de `.tw`: ahí los bordes y botones
+   de `styles.css` sí se veían. `--sin-tw=clase` marca los elementos que llevan esa clase y conserva esas declaraciones
+   (`searchAssistantTrigger` es el único caso hoy; sale como entrada `…_fueraTw`).
+8. **Variantes escritas a mano.** Una clase que el código a mano nombra en una variante (`[&_.searchAssistantTrigger]:hidden`)
+   se conserva sola como marcador.
+6. **Plantillas.** `` `intro${x ? " compacta" : ""}` `` conserva el espacio y la clase pegada a `${…}`.
+
+Límites conocidos: dos utilidades de clases distintas con el mismo peso se desempatan por el orden que da Tailwind, no por el
+del CSS original (tres casos se corrigieron a mano en el guion de retoques); y los estados que piden pulsar algo
+(diálogos, popovers) no los cubre `docs/qa/barrido.js`. Verificación hecha contra el código ORIGINAL (commit `7afd32f`) en las
+pantallas de la cuenta externa (`/`, `/chat`, `/busqueda`, `/normas`, `/simulador`, `/cambiar-password`) a 1024 y 375 px,
+en claro y oscuro, con `<details>` cerrados y abiertos. Las pantallas internas (Necesidades, Expedientes, Contratos,
+Configuración, Validar, Analizar, Métricas, Documentos…) NO se han podido medir sin una sesión interna: hay que pasar
+`__barrido.guardar` con el código anterior y `__barrido.comparar` con el nuevo.
+
 ## Estado real y protocolo (actualizado tras ejecutar las Fases 0, 1 y parte de la 2)
 
 **Hecho y subido:** Fase 0 (guardas y herramientas), Fase 1 (código muerto), búsqueda documental (2.1), navegador de normas (parte de 2.3), chat jurídico (2.2) y simulador (`exam-workspace`). `styles.css` pasó de 11.344 a 9.048 líneas.

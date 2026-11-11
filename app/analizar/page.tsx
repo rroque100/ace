@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Bot } from "lucide-react";
 import { AppShell } from "../components/app-shell";
 import { DocumentAnalyzer } from "../components/document-analyzer";
+import { C } from "@/app/components/estilos-comunes";
 
 export default function AnalizarPage() {
   return (
     <AppShell
       active="analizar"
       action={
-        <Link className="secondaryButton" href="/chat">
+        <Link className={C.secondaryButton} href="/chat">
           <Bot size={17} />
           Ir al chat
         </Link>
@@ -16,7 +17,7 @@ export default function AnalizarPage() {
       eyebrow="Asistente"
       title="Analiza bases, contratos y expedientes contra la normativa"
     >
-      <section className="singleWorkspace">
+      <section className={C.singleWorkspace}>
         <DocumentAnalyzer />
       </section>
     </AppShell>

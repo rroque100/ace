@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { FileSpreadsheet, Loader } from "lucide-react";
 import type { CeldaPreview } from "@/lib/fase1-export";
 import { HojaPreview } from "./hoja-preview";
-import { ModalShell } from "./modal-shell";
+import { ModalShell, TARJETA_HOJA } from "./modal-shell";
+import { C } from "@/app/components/estilos-comunes";
 
 type Preview = {
   hoja: { titulo: string; filas: CeldaPreview[][]; anchos: number[] };
@@ -58,7 +59,7 @@ export function EstrategiaPreviewModal({
       acciones={
         <>
           <button
-            className="primaryButton compactButton"
+            className={C.compactButton_primaryButton}
             disabled={!preview}
             onClick={() => {
               onDescargar();
@@ -68,20 +69,20 @@ export function EstrategiaPreviewModal({
           >
             <FileSpreadsheet size={14} /> Descargar Excel
           </button>
-          <button className="secondaryButton compactButton" onClick={onClose} type="button">
+          <button className={C.compactButton_secondaryButton} onClick={onClose} type="button">
             Volver a editar
           </button>
         </>
       }
-      claseTarjeta="anexo1Preview"
+      claseTarjeta={TARJETA_HOJA}
       onClose={onClose}
       titulo="Vista previa · Formato de Estrategia"
     >
           {error ? (
             <p className="formError">{error}</p>
           ) : !preview ? (
-            <p className="anexo1PreviewCargando">
-              <Loader className="spinIcon" size={14} /> Generando la vista previa…
+            <p className={C.anexo1PreviewCargando}>
+              <Loader className={C.spinIcon} size={14} /> Generando la vista previa…
             </p>
           ) : (
             <>
@@ -98,12 +99,12 @@ export function EstrategiaPreviewModal({
               {preview.sinResponder.length > 0 ? (
                 <section>
                   <h4>Ojo · preguntas sin responder ({preview.sinResponder.length})</h4>
-                  <p className="anexo1PreviewVacio">
+                  <p className={C.anexo1PreviewVacio}>
                     Estas preguntas SÍ/NO saldrían con las dos casillas en blanco, que no significa
                     “no”: significa “sin analizar”. En el formato firmado por la entidad están todas
                     marcadas.
                   </p>
-                  <ul className="anexo1PreviewMarcas">
+                  <ul className={C.anexo1PreviewMarcas}>
                     {preview.sinResponder.map((s) => (
                       <li key={s}>{s}</li>
                     ))}
