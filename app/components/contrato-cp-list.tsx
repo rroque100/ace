@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { Database, Download, FileText, LoaderCircle, Search, Trash2 } from "lucide-react";
+import { C } from "@/app/components/estilos-comunes";
+import { cn } from "@/lib/utils";
 
 type ContratoRow = {
   id: string;
@@ -90,15 +92,15 @@ export function ContratoCpList({ onLoad }: { onLoad: (id: string) => void }) {
   // `border-solid` y los campos `box-border` explícitos (lo que `.tw` daría).
   return (
     <div className="flex flex-col gap-3">
-      <div className="toolPanelHeader">
+      <div className={C.toolPanelHeader}>
         <div>
-          <p className="eyebrow">Contratos guardados</p>
+          <p className={C.eyebrow}>Contratos guardados</p>
           <h2>Mis contratos · Comparación de Precios</h2>
         </div>
         <Database size={22} />
       </div>
 
-      {error ? <p className="formMessage errorText">{error}</p> : null}
+      {error ? <p className={C.errorText_formMessage}>{error}</p> : null}
 
       <div className="flex items-center gap-2">
         <Search size={15} className="text-muted" />
@@ -107,7 +109,7 @@ export function ContratoCpList({ onLoad }: { onLoad: (id: string) => void }) {
 
       {cargando ? (
         <div className="p-5 text-center text-[13px] text-muted">
-          <LoaderCircle className="spinIcon" size={18} /> Cargando…
+          <LoaderCircle className={C.spinIcon} size={18} /> Cargando…
         </div>
       ) : filtrados.length === 0 ? (
         <p className="text-[13px] italic text-muted">
@@ -130,13 +132,13 @@ export function ContratoCpList({ onLoad }: { onLoad: (id: string) => void }) {
                 </div>
               </div>
               <div className="flex shrink-0 gap-1">
-                <button type="button" className="secondaryButton px-2 py-1 text-xs" onClick={() => onLoad(r.id)} title="Cargar en el formulario">
+                <button type="button" className={cn(C.secondaryButton, "px-2 py-1 text-xs")} onClick={() => onLoad(r.id)} title="Cargar en el formulario">
                   <Database size={13} /> Cargar
                 </button>
-                <button type="button" className="secondaryButton px-2 py-1 text-xs" disabled={generando === r.id} onClick={() => descargarDocx(r.id)} title="Descargar DOCX">
-                  {generando === r.id ? <LoaderCircle className="spinIcon" size={13} /> : <Download size={13} />} DOCX
+                <button type="button" className={cn(C.secondaryButton, "px-2 py-1 text-xs")} disabled={generando === r.id} onClick={() => descargarDocx(r.id)} title="Descargar DOCX">
+                  {generando === r.id ? <LoaderCircle className={C.spinIcon} size={13} /> : <Download size={13} />} DOCX
                 </button>
-                <button type="button" className="secondaryButton px-2 py-1 text-xs text-danger" disabled={eliminando === r.id} onClick={() => eliminar(r.id)} title="Eliminar">
+                <button type="button" className={cn(C.secondaryButton, "px-2 py-1 text-xs text-danger")} disabled={eliminando === r.id} onClick={() => eliminar(r.id)} title="Eliminar">
                   <Trash2 size={13} />
                 </button>
               </div>

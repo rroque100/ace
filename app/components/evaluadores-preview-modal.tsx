@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FileText, Loader } from "lucide-react";
 import type { ParrafoDocx } from "@/lib/docx-a-bloques";
 import { ModalShell } from "./modal-shell";
+import { C } from "@/app/components/estilos-comunes";
 
 /**
  * Vista previa de uno de los tres documentos de designación de evaluadores (A6)
@@ -71,7 +72,7 @@ export function EvaluadoresPreviewModal({
       acciones={
         <>
           <button
-            className="primaryButton compactButton"
+            className={C.compactButton_primaryButton}
             disabled={!parrafos}
             onClick={() => {
               onDescargar(porMiembro ? miembro : null);
@@ -81,7 +82,7 @@ export function EvaluadoresPreviewModal({
           >
             <FileText size={14} /> Descargar Word
           </button>
-          <button className="secondaryButton compactButton" onClick={onClose} type="button">
+          <button className={C.compactButton_secondaryButton} onClick={onClose} type="button">
             Volver a editar
           </button>
         </>
@@ -114,11 +115,11 @@ export function EvaluadoresPreviewModal({
           {error ? (
             <p className="formError">{error}</p>
           ) : !parrafos ? (
-            <p className="anexo1PreviewCargando">
-              <Loader className="spinIcon" size={14} /> Preparando la vista previa…
+            <p className={C.anexo1PreviewCargando}>
+              <Loader className={C.spinIcon} size={14} /> Preparando la vista previa…
             </p>
           ) : (
-            <div className="hojaInforme">
+            <div className={C.hojaInforme}>
               {parrafos.map((p, i) => (
                 <ParrafoVista key={i} parrafo={p} />
               ))}
@@ -143,11 +144,11 @@ function ParrafoVista({ parrafo }: { parrafo: ParrafoDocx }) {
   // Un párrafo sin texto es un espacio de la maqueta (línea de firma, salto):
   // se conserva con una altura fija para no comerse la separación.
   if (parrafo.fragmentos.length === 0) {
-    return <p className="hojaParrafo hojaParrafoVacio" />;
+    return <p className={C.hojaParrafo_hojaParrafoVacio} />;
   }
 
   return (
-    <p className="hojaParrafo" style={{ textAlign }}>
+    <p className={C.hojaParrafo} style={{ textAlign }}>
       {parrafo.fragmentos.map((f, i) => {
         // Los saltos y tabulaciones que trae el fragmento se respetan con
         // white-space; aquí solo se aplica el énfasis.

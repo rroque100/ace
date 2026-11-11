@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { REPORT_REASONS } from "@/lib/exam-preparation";
+import { C } from "@/app/components/estilos-comunes";
+import { cn } from "@/lib/utils";
 export function ExamQuestionTools({
   attemptId,
   questionId,
@@ -93,7 +95,7 @@ export function ExamQuestionTools({
       <button
         type="button"
         disabled={busy}
-        className="secondaryButton mt-3"
+        className={cn(C.secondaryButton, "mt-3")}
         onClick={() => void report()}
       >
         Enviar a revisión

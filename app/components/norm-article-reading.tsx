@@ -2,7 +2,6 @@
 import { useMemo,useState,useSyncExternalStore,type CSSProperties } from "react";
 import { ArrowLeft,ArrowRight,BookOpen,Minimize2,Minus,Plus,Settings2 } from "lucide-react";
 import { legalReadingBlocks,readingPreferences,type ReadingPreferences } from "@/lib/norm-reading";
-import "./norm-article-reading.css";
 import { S } from "./norm-article-reading-estilos";
 import { cn } from "@/lib/utils";
 const KEY="ace:norm-reading:1",EVENT="ace:norm-reading";

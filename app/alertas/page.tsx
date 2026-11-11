@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Bot } from "lucide-react";
 import { AppShell } from "../components/app-shell";
 import { NewsFeed } from "../components/news-feed";
+import { C } from "@/app/components/estilos-comunes";
 
 export default function AlertasPage() {
   return (
     <AppShell
       active="alertas"
       action={
-        <Link className="secondaryButton" href="/chat">
+        <Link className={C.secondaryButton} href="/chat">
           <Bot size={17} />
           Ir al chat
         </Link>
@@ -16,7 +17,7 @@ export default function AlertasPage() {
       eyebrow="Engagement"
       title="Alertas y boletín normativo"
     >
-      <section className="singleWorkspace">
+      <section className={C.singleWorkspace}>
         <NewsFeed />
       </section>
     </AppShell>

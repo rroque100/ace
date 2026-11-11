@@ -9,6 +9,7 @@ import { useContratoValidation } from "./contrato-sie-validation";
 import { SectionBadge } from "./contrato-sie-section-badge";
 import { parseSoles } from "@/lib/parse-soles";
 import { cn } from "@/lib/utils";
+import { C } from "@/app/components/estilos-comunes";
 
 // Estilos migrados de inline a utilidades. El formulario no vive dentro de un
 // contenedor `.tw` (aún usa clases compartidas: toolPanel, secondaryButton,
@@ -114,10 +115,10 @@ function BotonSubirPdf({
 }) {
   return (
     <label
-      className={cn("secondaryButton inline-flex items-center gap-1.5", subiendo ? "cursor-wait" : "cursor-pointer")}
+      className={cn(cn(C.secondaryButton, "inline-flex items-center gap-1.5"), subiendo ? "cursor-wait" : "cursor-pointer")}
     >
       {subiendo === kind ? (
-        <LoaderCircle className="spinIcon" size={16} />
+        <LoaderCircle className={C.spinIcon} size={16} />
       ) : done ? (
         <CheckCircle2 size={16} className="text-success" />
       ) : (
@@ -580,16 +581,16 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
   }
 
   return (
-    <div className="toolPanel">
-      <div className="toolPanelHeader">
+    <div className={C.toolPanel}>
+      <div className={C.toolPanelHeader}>
         <div>
-          <p className="eyebrow">Subasta Inversa Electrónica · Ley 32069 (2026)</p>
+          <p className={C.eyebrow}>Subasta Inversa Electrónica · Ley 32069 (2026)</p>
           <h2>Contrato SIE con proforma oficial</h2>
         </div>
         <Gavel size={22} />
       </div>
 
-      <div className="toolBody flex flex-col gap-4">
+      <div className={cn(C.toolBody, "flex flex-col gap-4")}>
         {/* Banner de borrador restaurado */}
         {showRestoreBanner ? (
           <div className="flex items-center justify-between rounded-md bg-success-soft px-3 py-2 text-[12.5px] font-medium text-success">
@@ -613,7 +614,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
 
         {cargandoDb ? (
           <div className="p-5 text-center text-[13px] text-muted">
-            <LoaderCircle className="spinIcon" size={20} /> Cargando contrato…
+            <LoaderCircle className={C.spinIcon} size={20} /> Cargando contrato…
           </div>
         ) : null}
 
@@ -878,7 +879,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
                 Cronograma de entrega
                 {formaPago === "PAGO A CUENTA" && nroPagos > 1 ? ` - ${nroPagos} armadas` : " - entrega unica"}
               </strong>
-              <button type="button" className="secondaryButton px-2.5 py-0.5 text-xs"
+              <button type="button" className={cn(C.secondaryButton, "px-2.5 py-0.5 text-xs")}
                 onClick={() => setBienes((r) => [...r, { paquete: String(r.length + 1), descripcion: "", marca: "", unidad: "", cantidad: "", entrega: "", nroEntrega: 1 }])}>
                 <Plus size={13} /> Agregar bien
               </button>
@@ -991,7 +992,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
           </div>
         </Section>
 
-        <div className="formActions">
+        <div className={C.formActions}>
           <div className="flex flex-1 items-center gap-2">
             {/* Selector de formato */}
             <div className="flex overflow-hidden rounded-sm border border-solid border-line">
@@ -999,7 +1000,7 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
               <button type="button" onClick={() => setFormato("pdf")} className={cn("cursor-pointer border-0 px-3 py-1.5 text-xs", formato === "pdf" ? "bg-brand font-bold text-white" : "bg-transparent font-normal text-ink")}>PDF</button>
             </div>
             {/* Guardar borrador (localStorage) */}
-            <button type="button" className="secondaryButton" disabled={guardando} onClick={async () => {
+            <button type="button" className={C.secondaryButton} disabled={guardando} onClick={async () => {
               setGuardando(true); setError("");
               try {
                 const entry = { data: { proceso, postor, bienes, entregas, monto, numeroContrato, inicioPlazo, viciosOcultosAnios, recepcionArea, conformidadArea, plazoConformidadDias, garantiaOverride, garantia, formaPago, nroPagos, institucionArbitral, ciudadFirma, fechaFirma, preciosItems, preciosTotalGeneral }, savedAt: Date.now() };
@@ -1010,22 +1011,22 @@ export function ContratoSieForm({ contratoId, onSaved }: { contratoId?: string |
               <Save size={15} /> {guardando ? "Guardando…" : "Guardar borrador"}
             </button>
             {/* Guardar en DB */}
-            <button type="button" className="secondaryButton" disabled={guardando} onClick={guardarEnDB}>
+            <button type="button" className={C.secondaryButton} disabled={guardando} onClick={guardarEnDB}>
               <Database size={15} /> {guardando ? "Guardando…" : dbId ? "Actualizar" : "Guardar en DB"}
             </button>
             {dbId ? (
-              <button type="button" className="secondaryButton text-danger" disabled={guardando} onClick={eliminarDeDB}>
+              <button type="button" className={cn(C.secondaryButton, "text-danger")} disabled={guardando} onClick={eliminarDeDB}>
                 <Trash2 size={15} /> Eliminar
               </button>
             ) : null}
           </div>
-          <button className="primaryButton" type="button" disabled={Boolean(subiendo)} onClick={validarYPrevisualizar}>
+          <button className={C.primaryButton} type="button" disabled={Boolean(subiendo)} onClick={validarYPrevisualizar}>
             <FileText size={18} /> Vista previa del contrato
           </button>
         </div>
 
-        {error ? <p className="formMessage errorText">{error}</p> : null}
-        {ok ? <p className="formMessage">{ok}</p> : null}
+        {error ? <p className={C.errorText_formMessage}>{error}</p> : null}
+        {ok ? <p className={C.formMessage}>{ok}</p> : null}
       </div>
 
       <VistaPreviaContrato

@@ -3,6 +3,8 @@
 import { FileText, Loader, UploadCloud } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ParrafoDocx } from "@/lib/docx-a-bloques";
+import { C } from "@/app/components/estilos-comunes";
+import { cn } from "@/lib/utils";
 
 /**
  * Campo «Términos de referencia / Especificaciones técnicas» (sección 3.4).
@@ -71,8 +73,8 @@ export function NecesidadEettCampo({
             <option value="eett">EETT — Especificaciones Técnicas (bienes)</option>
           </select>
           {/* El <input type=file> va oculto dentro del label (hidden). */}
-          <label className="secondaryButton compactButton cursor-pointer">
-            {subiendo ? <Loader className="spinIcon" size={14} /> : <UploadCloud size={14} />}
+          <label className={cn(C.compactButton_secondaryButton, "cursor-pointer")}>
+            {subiendo ? <Loader className={C.spinIcon} size={14} /> : <UploadCloud size={14} />}
             {subiendo ? "Subiendo…" : `Adjuntar ${tipo === "eett" ? "EETT" : "TDR"}`}
             <input
               className="hidden"
@@ -175,14 +177,14 @@ function VistaPrevia({
   if (!parrafos) {
     return (
       <p className="text-xs text-muted">
-        <Loader className="spinIcon" size={14} /> Leyendo el documento…
+        <Loader className={C.spinIcon} size={14} /> Leyendo el documento…
       </p>
     );
   }
 
   return (
     <div className="max-h-[62vh] overflow-y-auto rounded-[var(--radio-sm)] border border-line bg-panel p-4">
-      <div className="hojaInforme">
+      <div className={C.hojaInforme}>
         {parrafos.map((p, i) => (
           <ParrafoVista key={i} parrafo={p} />
         ))}
@@ -205,11 +207,11 @@ function ParrafoVista({ parrafo }: { parrafo: ParrafoDocx }) {
   // Un párrafo sin texto es un espacio de la maqueta: se conserva con altura
   // fija para no comerse la separación.
   if (parrafo.fragmentos.length === 0) {
-    return <p className="hojaParrafo hojaParrafoVacio" />;
+    return <p className={C.hojaParrafo_hojaParrafoVacio} />;
   }
 
   return (
-    <p className={`hojaParrafo ${alinear}`}>
+    <p className={`${C.hojaParrafo} ${alinear}`}>
       {parrafo.fragmentos.map((f, i) => {
         let nodo: React.ReactNode = f.texto;
         if (f.subrayado) nodo = <u key={`u${i}`}>{nodo}</u>;
