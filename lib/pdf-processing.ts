@@ -1,4 +1,5 @@
 import { loadServerPdfJs } from "./pdf-server";
+import { CHUNK_SIZE, MAX_CHUNK_CHARS } from "./chunk-size";
 import { corpusSourceKind } from "./official-corpus";
 import pdfParse from "pdf-parse/lib/pdf-parse";
 import { createHash } from "crypto";
@@ -31,7 +32,7 @@ type ChunkInsert = {
   metadata: Record<string, unknown>;
 };
 
-const chunkSize = 2600;
+const chunkSize = CHUNK_SIZE;
 const chunkOverlap = 350;
 const chunkInsertBatchSize = 100;
 const indexingPipelineVersion = "legal-page-aware-v2";
@@ -714,7 +715,7 @@ function chunkByArticles(segments: ArticleSegment[]): TextChunk[] {
     const content = segment.content.trim();
 
     // Articulo corto/medio: un solo fragmento.
-    if (content.length <= Math.floor(chunkSize * 1.3)) {
+    if (content.length <= MAX_CHUNK_CHARS) {
       push(content, segment);
       continue;
     }

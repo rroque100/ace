@@ -12,6 +12,7 @@ import { reviewFooter } from "./chat-review-presentation";
 import { compareByQualityThenRecency, yearFromDocumentNumber } from "./chat-recency";
 import { stripPageMarkers } from "./page-markers";
 import { dedupeArticleCopies, fillWithDocumentCap, lexicalFilter, lexicalPlan, runLexicalPlan } from "./chat-lexical";
+import { MAX_CHUNK_CHARS } from "./chunk-size";
 import { createMemoAsync } from "./memo-async";
 import { hasMissingCritical, reconcileAssessment, materialWarnings } from "./chat-signals";
 import { detectValidityTarget, pickValidityEvidence, validityInstruction, validityRetrievalQueries } from "./chat-vigencia";
@@ -1342,7 +1343,9 @@ function chunkToSource(
     regimeReviewed: reviewedRegime(documentMetadata) !== "no_determinado",
     evidenceQuality: 0,
     // Sin el marcador interno de página: ni el modelo ni el usuario deben verlo.
-    excerpt: stripPageMarkers(chunk.content).slice(0, 1400),
+    // El fragmento ENTERO: recortarlo (antes a 1 400 de hasta 3 380 caracteres) dejaba fuera la frase que respondía; ver
+    // lib/chunk-size.ts. Las vistas que necesitan algo corto lo recortan al mostrarlo.
+    excerpt: stripPageMarkers(chunk.content).slice(0, MAX_CHUNK_CHARS),
     fileName: chunk.documents?.file_name ?? "archivo.pdf",
     lexicalScore,
     rerankScore: 0,
