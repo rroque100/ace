@@ -271,15 +271,38 @@ export function temporalInstruction(intent: RegimeIntent): string {
   );
 }
 
+const REGIME_COMPARISON_SUBJECT =
+  "La pregunta compara la Ley 30225 (régimen anterior, derogado salvo transición) con la Ley 32069 (régimen vigente). ";
+const REGIME_COMPARISON_COLUMNS =
+  "Cada fuente indica «Régimen según su identificador»: en la columna Ley 30225 van SOLO las fuentes de ese régimen (la Ley 30225, sus modificatorias —los Decretos Legislativos 1341 y 1444— y su reglamento, el D.S. 344-2018-EF); en la columna Ley 32069, SOLO las del régimen vigente. " +
+  "Una modificatoria de la Ley 30225 NO es la «ley nueva». Una fuente de régimen «no determinable» no va en ninguna columna. " +
+  "En CADA celda cita la fuente con [F#] o escribe «no consta en las fuentes recuperadas»; no completes de memoria ni inventes diferencias. ";
+
 export function comparisonInstruction(): string {
   return (
-    "La pregunta compara la Ley 30225 (régimen anterior, derogado salvo transición) con la Ley 32069 (régimen vigente). " +
+    REGIME_COMPARISON_SUBJECT +
     "Responde con una tabla Markdown de tres columnas: Aspecto | Ley 30225 | Ley 32069. Una fila por aspecto realmente comparable. " +
-    "Cada fuente indica «Régimen según su identificador»: en la columna Ley 30225 van SOLO las fuentes de ese régimen (la Ley 30225, sus modificatorias —los Decretos Legislativos 1341 y 1444— y su reglamento, el D.S. 344-2018-EF); en la columna Ley 32069, SOLO las del régimen vigente. " +
-    "Una modificatoria de la Ley 30225 NO es la «ley nueva». Una fuente de régimen «no determinable» no va en ninguna columna. " +
-    "En CADA celda cita la fuente con [F#] o escribe «no consta en las fuentes recuperadas»; no completes de memoria ni inventes diferencias. " +
+    REGIME_COMPARISON_COLUMNS +
     "Si de una de las dos leyes no se recuperó ninguna fuente, dilo antes de la tabla en vez de suponer su contenido. " +
     "Cierra con una línea: qué ley se aplica a un procedimiento depende de su fecha de convocatoria (Disposición Complementaria Transitoria Cuarta de la Ley 32069). "
+  );
+}
+
+/** Encabezados de la tabla de comparación de regímenes: los pone el servidor, no el modelo (ver comparisonDraft). */
+export const REGIME_COMPARISON_HEADERS = ["Aspecto", "Ley 30225 (régimen anterior)", "Ley 32069 (régimen vigente)"] as const;
+
+/**
+ * Lo mismo que comparisonInstruction para el camino que pide la tabla en JSON (toda pregunta con tarea «comparison»). Ese camino
+ * reemplaza el prompt entero, así que la regla de las columnas tiene que ir también aquí: sin ella, «¿Qué cambió entre la ley
+ * anterior y la nueva ley … en garantías?» se contestó comparando la Ley 30225 con el D.Leg. 1444 —su propia modificatoria— como
+ * si fuera la ley nueva, y la Ley 32069 no aparecía (medido el 2026-11-11, 5 de 5 corridas de comparar-sin-nombrar-numeros).
+ */
+export function regimeComparisonJsonInstruction(): string {
+  return (
+    REGIME_COMPARISON_SUBJECT +
+    `Usa exactamente estos encabezados: ${JSON.stringify(REGIME_COMPARISON_HEADERS)}. ` +
+    REGIME_COMPARISON_COLUMNS +
+    "El servidor descarta la fila que ponga en una columna una fuente del otro régimen o de régimen no determinable. "
   );
 }
 
