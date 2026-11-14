@@ -73,6 +73,12 @@ membrete/
 # Tailwind, que solo salta lo que está en .gitignore.
 .claude/worktrees/
 
+# Copias de integración y artefactos temporales de agentes (tmp/): contienen
+# checkouts/planes ajenos cuyas cadenas de clases Tailwind SÍ se rastrean y
+# pueden romper la compilación CSS (p. ej. un [label&:not()] vacío tumbaba
+# next dev con un 500 en TODAS las rutas).
+tmp/
+
 # Requerimientos generados para revisar el formato: son salida, no fuente.
 docs/requerimientos/
 
