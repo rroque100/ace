@@ -46,6 +46,32 @@ export const FASE_SELECCION: Clase[] = [
         "Tres tipos de acuerdo: financiero, de riesgo compartido e híbrido.",
         "Solo entidades del ámbito de salud determinadas por la norma o autorizadas por resolución ministerial.",
       ],
+      casuisticas: [
+        {
+          enunciado:
+            "Una municipalidad provincial quiere contratar por MDA una tecnología sanitaria para pacientes oncológicos. ¿Puede?",
+          resolucion:
+            "No. El MDA está reservado al Ministerio de Salud, EsSalud, las sanidades de la PNP y de las Fuerzas Armadas, las entidades del Sistema Nacional de Salud autorizadas por resolución ministerial y, conforme a la Ley Nacional del Cáncer, el INEN.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "44" },
+            { norma: "Reglamento", articulo: "293" },
+          ],
+        },
+        {
+          enunciado:
+            "En un acuerdo MDA, el pago al proveedor depende de que los pacientes respondan al tratamiento: si no responden, el proveedor asume parte del costo. ¿Qué tipo de acuerdo es?",
+          resolucion:
+            "Un acuerdo de riesgo compartido. Los MDA pueden ser de tipo financiero, de riesgo compartido o híbridos.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "44" }],
+        },
+        {
+          enunciado:
+            "Para un MDA de dos tecnologías que tratan la misma patología, ¿cuántos procedimientos de selección se convocan?",
+          resolucion:
+            "Uno solo: si existe más de una tecnología sanitaria para la misma patología, se realiza un único procedimiento y en la fase de negociación la buena pro va a la que evidencie mejores condiciones contractuales, por costo-efectividad y valor por dinero.",
+          baseLegal: [{ norma: "Reglamento", articulo: "295" }],
+        },
+      ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "44" },
         { norma: "Reglamento", articulo: "293" },
@@ -111,6 +137,35 @@ export const FASE_SELECCION: Clase[] = [
         "La contratación directa solo procede en los supuestos del artículo 55 de la Ley.",
         "La fase de selección empieza con la publicación de la convocatoria en la Pladicop.",
         "Plazos de la fase de selección: días hábiles, excluyendo el día inicial e incluyendo el de vencimiento.",
+      ],
+      casuisticas: [
+        {
+          enunciado:
+            "Una entidad necesita contratar el mantenimiento preventivo de sus ascensores. ¿Qué procedimiento competitivo corresponde?",
+          resolucion:
+            "El concurso público: los servicios se contratan por concurso público, como la licitación pública corresponde a bienes y obras.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "54" }],
+        },
+        {
+          enunciado:
+            "Las lluvias destruyen vías rurales de una municipalidad y hay que contratar de inmediato la maquinaria. ¿Qué procedimiento cabe y quién lo aprueba?",
+          resolucion:
+            "La contratación directa por situación de emergencia, del artículo 55 de la Ley, y la aprueba el titular de la entidad.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "55" },
+            { norma: "Reglamento", articulo: "18" },
+          ],
+        },
+        {
+          enunciado:
+            "La buena pro quedó consentida el jueves y el equipo quiere contar el plazo de presentación de requisitos desde ese mismo jueves. ¿Está bien?",
+          resolucion:
+            "No. Los plazos de la fase de selección se cuentan en días hábiles, sin el día inicial y con el de vencimiento: los ocho días hábiles del postor corren desde el día siguiente al registro del consentimiento en la Pladicop.",
+          baseLegal: [
+            { norma: "Reglamento", articulo: "62" },
+            { norma: "Reglamento", articulo: "90" },
+          ],
+        },
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "53" },
@@ -180,6 +235,36 @@ export const FASE_SELECCION: Clase[] = [
         "Nulidad de oficio y cancelación: siempre ante el TCP, sin importar la cuantía.",
         "La AGA resuelve las apelaciones de forma indelegable.",
         "Garantía: 3 % con tope de 300 UIT; MYPE, 0,5 % con tope de 25 UIT.",
+      ],
+      casuisticas: [
+        {
+          enunciado:
+            "Una entidad cancela un procedimiento cuya cuantía es de 30 UIT y un participante quiere apelar esa cancelación. ¿Ante quién la presenta?",
+          resolucion:
+            "Ante el Tribunal de Contrataciones Públicas. La cancelación del procedimiento y la declaración de nulidad de oficio se impugnan ante el TCP con independencia de la cuantía; la regla de los 50 UIT no aplica aquí.",
+          baseLegal: [{ norma: "Reglamento", articulo: "302" }],
+        },
+        {
+          enunciado:
+            "Un postor apela un procedimiento cuya cuantía es el equivalente a 400 000 UIT. ¿Cuánta garantía presenta una MYPE y cuánta una empresa grande?",
+          resolucion:
+            "La empresa grande: 3 % de la cuantía, con tope de 300 UIT. La MYPE: 0,5 %, con tope de 25 UIT.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "73" },
+            { norma: "Reglamento", articulo: "309" },
+          ],
+        },
+        {
+          enunciado:
+            "Vence el plazo para que la autoridad de la gestión administrativa resuelva una apelación y no hay resolución notificada. ¿Qué queda para el impugnante?",
+          resolucion:
+            "Opera la denegatoria ficta: el recurso se considera desestimado, se agota la vía administrativa y procede la acción contencioso-administrativa; la garantía se devuelve.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "75" },
+            { norma: "Reglamento", articulo: "316" },
+            { norma: "Reglamento", articulo: "317" },
+          ],
+        },
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "72" },
