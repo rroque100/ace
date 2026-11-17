@@ -47,6 +47,29 @@ export const EJECUCION_CONTRACTUAL: Clase[] = [
         "La entidad perfecciona u observa en no más de tres días hábiles; subsanación de hasta cuatro.",
         "Multas impagas del proveedor: cláusula de compromiso de pago por retención.",
       ],
+      casuisticas: [
+        {
+          enunciado:
+            "La buena pro de una licitación pública abreviada de bienes quedó consentida y las bases no exigen garantía de fiel cumplimiento. ¿Cuántos días hábiles tiene el postor para presentar sus requisitos?",
+          resolucion:
+            "Cinco días hábiles. El plazo general es de ocho, pero baja a cinco cuando no se exige garantía de fiel cumplimiento.",
+          baseLegal: [{ norma: "Reglamento", articulo: "90" }],
+        },
+        {
+          enunciado:
+            "Una compra por comparación de precios debe ejecutarse dentro del año fiscal y las bases prevén el perfeccionamiento con orden de compra. ¿Hace falta suscribir contrato?",
+          resolucion:
+            "No. En los procedimientos que el Reglamento permite (licitaciones públicas abreviadas para bienes, concursos públicos abreviados y comparación de precios), si las bases lo prevén y la ejecución no supera el año fiscal, el contrato se perfecciona con la recepción de la orden de compra o de servicio.",
+          baseLegal: [{ norma: "Reglamento", articulo: "87" }],
+        },
+        {
+          enunciado:
+            "El postor ganador tiene multas impagas de otro contrato. ¿Se le suspende la suscripción?",
+          resolucion:
+            "No: antes de suscribir se incorpora una cláusula de compromiso de pago de las multas, que se cumple mediante retención.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "58" }],
+        },
+      ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "58" },
         { norma: "Reglamento", articulo: "87" },
@@ -103,6 +126,29 @@ export const EJECUCION_CONTRACTUAL: Clase[] = [
         "Fiel cumplimiento: 10 % del monto del contrato original.",
         "Bienes y servicios: la garantía rige hasta la conformidad; fideicomiso solo con más de 90 días calendario de plazo.",
       ],
+      casuisticas: [
+        {
+          enunciado:
+            "Un contrato de servicios por S/ 800 000 está por suscribirse. ¿De cuánto es la garantía de fiel cumplimiento?",
+          resolucion:
+            "De S/ 80 000: el 10 % del monto del contrato original, requisito indispensable para perfeccionar el contrato.",
+          baseLegal: [{ norma: "Reglamento", articulo: "113" }],
+        },
+        {
+          enunciado:
+            "Un contratista pide el adelanto de pago y ofrece garantizarlo con retención del propio pago. ¿Se acepta?",
+          resolucion:
+            "No. La retención de pago sirve para el fiel cumplimiento y las prestaciones accesorias, pero no para garantizar el adelanto; para el adelanto proceden fideicomiso, carta fianza financiera o contrato de seguro.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "61" }],
+        },
+        {
+          enunciado:
+            "Un contrato de suministro de 60 días calendario propone garantía de fiel cumplimiento por fideicomiso. ¿Procede?",
+          resolucion:
+            "No. En bienes y servicios, el fideicomiso como garantía de fiel cumplimiento solo procede si el plazo de ejecución supera noventa días calendario.",
+          baseLegal: [{ norma: "Reglamento", articulo: "138" }],
+        },
+      ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "61" },
         { norma: "Reglamento", articulo: "113" },
@@ -157,6 +203,35 @@ export const EJECUCION_CONTRACTUAL: Clase[] = [
         "Bienes, servicios y consultorías de obras: adicionales y reducciones hasta 25 %.",
         "Obras (solo construcción): hasta 15 % la autoridad de la gestión administrativa; de 15 % a 30 %, el titular.",
       ],
+      casuisticas: [
+        {
+          enunciado:
+            "Un contrato de servicios de S/ 1 000 000 necesita una prestación adicional de S/ 260 000 indispensable para la finalidad. ¿Puede aprobarse?",
+          resolucion:
+            "No. En bienes, servicios y consultorías de obras la autoridad de la gestión administrativa solo puede autorizar adicionales hasta el 25 % del monto del contrato original: S/ 250 000 en este caso.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "64" }],
+        },
+        {
+          enunciado:
+            "En una obra bajo solo construcción ya se aprobaron adicionales por 12 % del contrato original (menos los deductivos vinculados) y ahora se pide llegar al 20 %. ¿Quién autoriza? ¿Y si se pidiera llegar al 35 %?",
+          resolucion:
+            "Hasta el 15 % autoriza la autoridad de la gestión administrativa; por encima del 15 % y hasta el 30 %, el titular, si cuenta con los recursos. Para pasar del 30 % hasta el 50 % se requiere además la autorización previa de la Contraloría; y en conjunto los adicionales no pueden superar el 50 % del contrato original, porque de lo contrario el contrato se resuelve.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "64" },
+            { norma: "Reglamento", articulo: "194" },
+          ],
+        },
+        {
+          enunciado:
+            "La entidad ya recibió parte de los bienes y quiere reducir el contrato en 20 %. ¿Cómo se formaliza la reducción?",
+          resolucion:
+            "Con resolución de la autoridad de la gestión administrativa, hasta el 25 % del monto del contrato original, siempre que las prestaciones por reducir no hayan sido ejecutadas y sean cuantificables y divisibles. No se suscribe adenda: basta publicar la resolución en la Pladicop.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "64" },
+            { norma: "Reglamento", articulo: "109" },
+          ],
+        },
+      ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "63" },
         { norma: "Ley 32069", articulo: "64" },
@@ -207,6 +282,35 @@ export const EJECUCION_CONTRACTUAL: Clase[] = [
         "Requerimiento previo por incumplimiento: plazo entre el 10 % y el 15 % del plazo incumplido.",
         "La nulidad del contrato la declara la autoridad de la gestión administrativa.",
         "Firmar con una apelación en trámite es causal de nulidad.",
+      ],
+      casuisticas: [
+        {
+          enunciado:
+            "Un contrato de 200 días tiene un ítem incumplido cuyo plazo venció a los 100 días. ¿Entre cuántos días debe fijarse el requerimiento previo de subsanación? ¿Y si el cálculo da 12,5 días?",
+          resolucion:
+            "El plazo no puede ser menor al 10 % ni mayor al 15 % del plazo del ítem incumplido: aquí, entre 10 y 15 días. Si el cálculo da decimal, se redondea a favor del contratista.",
+          baseLegal: [{ norma: "Reglamento", articulo: "122" }],
+        },
+        {
+          enunciado:
+            "Una entidad suscribió el contrato mientras aún estaba en trámite un recurso de apelación. ¿El contrato es válido?",
+          resolucion:
+            "Es causal de nulidad del contrato, que declara la autoridad de la gestión administrativa. Suscribir con una apelación en trámite está entre los supuestos de nulidad.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "71" },
+            { norma: "Reglamento", articulo: "19" },
+          ],
+        },
+        {
+          enunciado:
+            "Se descubrió documentación falsa: en un caso sustentó la buena pro; en el otro, solo la ejecución del contrato. ¿Es lo mismo?",
+          resolucion:
+            "No. La documentación falsa o inexacta presentada en la ejecución es causal de resolución del contrato; la que sustentó el otorgamiento de la buena pro es causal de nulidad.",
+          baseLegal: [
+            { norma: "Ley 32069", articulo: "68" },
+            { norma: "Ley 32069", articulo: "71" },
+          ],
+        },
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "68" },
@@ -262,6 +366,29 @@ export const EJECUCION_CONTRACTUAL: Clase[] = [
         "La JPRD no resuelve sobre validez, nulidad o eficacia del contrato.",
         "La nulidad del contrato no se concilia.",
         "El arbitraje es la vía general; el convenio arbitral va como cláusula del contrato.",
+      ],
+      casuisticas: [
+        {
+          enunciado:
+            "En un contrato de obras con JPRD, una parte pide que la junta declare la nulidad del contrato. ¿Puede conocerla?",
+          resolucion:
+            "No. La JPRD absuelve consultas y resuelve controversias técnicas y contractuales, pero no puede conocer la validez, la nulidad ni la eficacia del contrato.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "79" }],
+        },
+        {
+          enunciado:
+            "Las partes de un contrato de obras quieren someter a conciliación la nulidad del contrato. ¿Se puede?",
+          resolucion:
+            "No. La nulidad del contrato no es materia conciliable; las controversias sobre validez, nulidad o eficacia se resuelven por arbitraje.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "81" }],
+        },
+        {
+          enunciado:
+            "¿Dónde debe constar el convenio arbitral de un contrato de la Ley 32069?",
+          resolucion:
+            "En el contrato: el convenio arbitral es una cláusula del contrato, y el arbitraje resuelve por defecto las controversias de validez, nulidad, interpretación, ejecución, terminación o eficacia.",
+          baseLegal: [{ norma: "Ley 32069", articulo: "83" }],
+        },
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "76" },
