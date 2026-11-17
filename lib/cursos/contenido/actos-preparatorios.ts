@@ -40,8 +40,11 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         {
           pregunta: "¿Qué hace la DEC y qué no?",
           parrafos: [
-            "La DEC, a través de los compradores públicos, registra en la Pladicop los actos de las tres fases, elabora " +
-              "la estrategia de contratación y realiza la interacción con el mercado (Reglamento, Art. 14).",
+            "La DEC, a través de los compradores públicos, registra en la Pladicop los actos de las tres fases, salvo " +
+              "aquellos que el Reglamento asigna a los evaluadores u otros actores (Reglamento, Art. 14.2.a): los comités " +
+              "registran sus actas (Reglamento, Art. 59.5.c) y los jurados comunican sus prórrogas a la DEC para que esta " +
+              "las registre (Reglamento, Art. 60.3). Además elabora la estrategia de contratación y realiza la interacción " +
+              "con el mercado (Reglamento, Art. 14).",
             "Participa en la revisión de los requerimientos en lo referido a la normativa de contratación, pero esa " +
               "participación no alcanza los aspectos técnicos de la necesidad, que son responsabilidad del área usuaria.",
           ],
@@ -64,6 +67,7 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         "Dentro de la entidad hay seis: titular, autoridad de la gestión administrativa, área usuaria, área técnica estratégica, DEC y compradores públicos.",
         "La conformidad de la prestación la emite el área usuaria, no la DEC.",
         "Los compradores públicos son los funcionarios y servidores de la DEC y deben estar certificados conforme a la directiva del OECE.",
+        "La DEC no registra todo: los comités registran sus actas y los jurados comunican sus prórrogas a la DEC.",
         "La delegación de facultades del titular y de la autoridad de la gestión administrativa se hace por resolución.",
       ],
       baseLegal: [
@@ -74,6 +78,8 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         { norma: "Reglamento", articulo: "18" },
         { norma: "Reglamento", articulo: "19" },
         { norma: "Reglamento", articulo: "20" },
+        { norma: "Reglamento", articulo: "59" },
+        { norma: "Reglamento", articulo: "60" },
       ],
       verificada: true,
     },
@@ -178,6 +184,9 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
               "designación de los evaluadores, la certificación de crédito presupuestario o previsión presupuestal y la " +
               "demás documentación que exija la normativa del objeto (Reglamento, Art. 54).",
             "Sin expediente aprobado y bases elaboradas no se puede convocar (Reglamento, Art. 63).",
+            "En el MDA el proceso empieza con el requerimiento y las actuaciones preparatorias aplican sin segmentación " +
+              "ni interacción con el mercado (Reglamento, Art. 295.1); el expediente no incorpora lo que la interacción " +
+              "produciría en otros regímenes.",
           ],
         },
       ],
@@ -185,12 +194,14 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         "Va desde el requerimiento hasta el cumplimiento total del contrato, incluidas apelaciones y controversias.",
         "La custodia es de la DEC; la aprobación, de la autoridad de la gestión administrativa.",
         "La necesidad tiene que estar en el CMN aprobado del año fiscal o en su modificatoria.",
+        "MDA: actuaciones preparatorias sin segmentación ni interacción con el mercado.",
         "Si el procedimiento se declara desierto, la siguiente convocatoria por regla general no necesita aprobar de nuevo el expediente.",
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "51" },
         { norma: "Reglamento", articulo: "54" },
         { norma: "Reglamento", articulo: "63" },
+        { norma: "Reglamento", articulo: "295" },
       ],
       verificada: true,
     },
@@ -227,8 +238,9 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         {
           pregunta: "¿Qué pasa con una contratación no planificada?",
           parrafos: [
-            "La segmentación se hace sobre las contrataciones del PAC del CMN. Si una contratación no estaba prevista, la DEC " +
-              "la segmenta después de que el área usuaria solicite la modificación del CMN (Reglamento, Art. 42).",
+            "Si la contratación no está programada pero la necesidad ya está incluida en el CMN respectivo, la DEC efectúa la segmentación luego de la recepción del requerimiento (Reglamento, Art. 42.3, texto sustituido por el D.S. 001-2026-EF).",
+            "Las compras centralizadas y corporativas las segmenta la entidad encargada al inicio de las actuaciones preparatorias, y las considera estratégicas (bienes y servicios) o avanzadas (obras y consultorías de obras). Las contrataciones por encargo las segmenta la entidad encargada cuando el encargo contempla esa fase (Reglamento, Art. 42.4).",
+            "No se segmentan los contratos menores ni las contrataciones por catálogos electrónicos de acuerdos marco, procedimientos no competitivos y supuestos excluidos (Reglamento, Arts. 42.1 y 42.5).",
             "Mientras el PAC del CMN se implementa, las entidades elaboran y aprueban su Plan Anual de Contrataciones " +
               "conforme a la directiva de la DGA (Primera Disposición Complementaria Transitoria del Reglamento).",
           ],
@@ -238,7 +250,8 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         "PAC del CMN = plan anual de contrataciones del Cuadro Multianual de Necesidades.",
         "Sin la necesidad en el CMN aprobado (o en su modificatoria) no se aprueba el expediente.",
         "La cuantía del PAC del CMN puede actualizarse con la interacción con el mercado.",
-        "Lo no planificado exige primero que el área usuaria solicite modificar el CMN.",
+        "No programada con la necesidad ya en el CMN: la DEC segmenta al recibir el requerimiento (Art. 42.3, texto del D.S. 001-2026-EF).",
+        "Catálogos electrónicos, no competitivos y supuestos excluidos no se segmentan.",
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "46" },
@@ -267,8 +280,11 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
           pregunta: "¿Qué es la segmentación y para qué sirve?",
           parrafos: [
             "Mediante la segmentación la entidad clasifica las contrataciones del PAC del CMN del ejercicio en curso, salvo " +
-              "los contratos menores. Ayuda a definir la estrategia de contratación, incluido el tipo de interacción con el " +
-              "mercado, y a organizar los recursos de la DEC y de las áreas usuarias (Reglamento, Art. 42).",
+              "los contratos menores; y no se segmentan las contrataciones por catálogos electrónicos de acuerdos marco, los " +
+              "procedimientos no competitivos ni los supuestos excluidos (Reglamento, Arts. 42.1 y 42.5), ni las " +
+              "contrataciones por MDA (Reglamento, Art. 295.1). Ayuda a definir la estrategia de contratación, incluido el " +
+              "tipo de interacción con el mercado, y a organizar los recursos de la DEC y de las áreas usuarias (Reglamento, " +
+              "Art. 42).",
             "Es el punto de partida de las actuaciones preparatorias (Reglamento, Art. 41).",
           ],
         },
@@ -291,7 +307,7 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         },
       ],
       puntosClave: [
-        "Se segmenta todo el PAC del CMN del ejercicio, menos los contratos menores.",
+        "Se segmenta el PAC del CMN del ejercicio, menos los contratos menores; los catálogos electrónicos, los no competitivos, los supuestos excluidos y el MDA no se segmentan.",
         "Cuatro categorías: rutinarios, operacionales, críticos y estratégicos.",
         "Alta cuantía: más del 10 % del monto total de bienes y servicios del PAC del CMN.",
         "La DEC comunica la categoría a las áreas usuarias con un cronograma para presentar requerimientos.",
@@ -300,6 +316,7 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         { norma: "Reglamento", articulo: "41" },
         { norma: "Reglamento", articulo: "42" },
         { norma: "Reglamento", articulo: "125" },
+        { norma: "Reglamento", articulo: "295" },
       ],
       verificada: true,
     },
@@ -407,6 +424,10 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
             "El oficial de compra o el comité conduce la fase de selección, incluida la preparación de las bases. Si el " +
               "evaluador es un jurado, este evalúa las ofertas y la DEC se encarga del resto de actuaciones del " +
               "procedimiento (Reglamento, Art. 56).",
+            "Excepción: en los procedimientos con subetapas de negociación o diálogo competitivo, el jurado conduce las " +
+              "rondas y decide de forma colegiada y por mayoría; se integra además por al menos un servidor del área " +
+              "usuaria, que la representa y emite la no objeción a las modificaciones del requerimiento (Reglamento, " +
+              "Art. 60.4).",
             "Sus decisiones son autónomas y constan en actas registradas en la Pladicop. Antes de ser designados presentan " +
               "una declaración jurada de no tener conflicto de intereses (Reglamento, Art. 56). Comités y jurados no " +
               "pueden alterar el expediente, salvo los factores de evaluación y las excepciones del Reglamento (Ley, Art. 52).",
@@ -418,6 +439,7 @@ export const ACTOS_PREPARATORIOS: Clase[] = [
         "Comité: tres integrantes, al menos un comprador público de la DEC y un experto o profesional en el objeto.",
         "Jurado: tres o cinco expertos, que evalúan individualmente.",
         "Comité y jurado los designa la autoridad de la gestión administrativa; el oficial de compra, la DEC.",
+        "Con negociación o diálogo competitivo, el jurado conduce las rondas, no la DEC.",
         "Declaración jurada de no tener conflicto de intereses antes de la designación.",
       ],
       baseLegal: [

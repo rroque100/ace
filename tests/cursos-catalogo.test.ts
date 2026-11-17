@@ -77,6 +77,25 @@ describe("catálogo de cursos", () => {
     expect(duracionTotal(c)).toBeGreaterThan(0);
   });
 
+  it("las reglas corregidas del D.S. 001-2026-EF están en el contenido", () => {
+    const curso = buscarCurso("certificacion-oece")!;
+    const todo = JSON.stringify(curso);
+    // Art. 42.3 sustituido: con la necesidad en el CMN, la DEC segmenta al recibir el requerimiento.
+    expect(todo).toContain("luego de la recepción del requerimiento");
+    // Art. 42.5: catálogos electrónicos, no competitivos y supuestos excluidos no se segmentan.
+    expect(todo).toContain("no se segmentan");
+    // Art. 302.1: la AGA resuelve apelaciones de forma indelegable.
+    expect(todo).toContain("indelegable");
+    // Art. 302.3: nulidad de oficio y cancelación se impugnan ante el TCP sin importar la cuantía.
+    expect(todo).toContain("con independencia de la cuantía");
+    // Art. 60.4: el jurado conduce las rondas de negociación y diálogo competitivo.
+    expect(todo).toContain("el jurado conduce las rondas");
+    // Art. 295.1: en el MDA no aplican segmentación ni interacción con el mercado.
+    expect(todo).toContain("sin segmentación ni interacción con el mercado");
+    // Art. 14.2.a con 59.5.c y 60.3: la DEC no registra lo que corresponde a evaluadores.
+    expect(todo).toContain("los comités registran sus actas");
+  });
+
   it("el avance ignora slugs que no son del curso", () => {
     const c = buscarCurso("certificacion-oece")!;
     const [primera, segunda] = clasesEnOrden(c);

@@ -160,6 +160,9 @@ export const FASE_SELECCION: Clase[] = [
           parrafos: [
             "Ante el Tribunal cuando la cuantía del procedimiento supera cincuenta UIT y en los procedimientos de catálogos " +
               "electrónicos; en los demás casos, ante la autoridad de la gestión administrativa de la entidad (Ley, Art. 74).",
+            "La facultad de la autoridad de la gestión administrativa de resolver apelaciones es indelegable. Y con " +
+              "independencia de la cuantía, la declaración de nulidad de oficio y la cancelación del procedimiento se " +
+              "impugnan ante el Tribunal de Contrataciones Públicas (Reglamento, Art. 302).",
           ],
         },
         {
@@ -174,12 +177,15 @@ export const FASE_SELECCION: Clase[] = [
         "Solo se apelan actos anteriores al perfeccionamiento del contrato.",
         "Plazo general: ocho días hábiles; cinco en los procedimientos abreviados, selección de expertos y comparación de precios.",
         "Tribunal si la cuantía supera cincuenta UIT; si no, la autoridad de la gestión administrativa.",
+        "Nulidad de oficio y cancelación: siempre ante el TCP, sin importar la cuantía.",
+        "La AGA resuelve las apelaciones de forma indelegable.",
         "Garantía: 3 % con tope de 300 UIT; MYPE, 0,5 % con tope de 25 UIT.",
       ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "72" },
         { norma: "Ley 32069", articulo: "73" },
         { norma: "Ley 32069", articulo: "74" },
+        { norma: "Reglamento", articulo: "302" },
         { norma: "Reglamento", articulo: "304" },
         { norma: "Reglamento", articulo: "309" },
       ],
