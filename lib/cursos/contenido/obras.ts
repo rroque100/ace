@@ -42,6 +42,29 @@ export const OBRAS: Clase[] = [
         "Excelencia ambiental y de seguridad: hasta 1 % del contrato original.",
         "Respuesta rápida de la supervisión: hasta 3 % del contrato original.",
       ],
+      casuisticas: [
+        {
+          enunciado:
+            "En una obra bajo solo construcción el contratista terminó un componente antes de la fecha programada y obtuvo su conformidad. ¿Le corresponde algo?",
+          resolucion:
+            "El incentivo por cumplimiento anticipado: el pago del gasto general variable diario por los días de diferencia. En el sistema de solo construcción este incentivo es obligatorio y se fija en las bases.",
+          baseLegal: [{ norma: "Reglamento", articulo: "162" }],
+        },
+        {
+          enunciado:
+            "La entidad quiere pagar la bonificación por excelencia en estándares ambientales y de seguridad equivalente al 3 % del contrato. ¿Es correcto?",
+          resolucion:
+            "No. Esa bonificación llega hasta el 1 % del monto del contrato original, solo para componentes de ejecución de obra; el 3 % corresponde al incentivo por respuesta rápida de la supervisión.",
+          baseLegal: [{ norma: "Reglamento", articulo: "162" }],
+        },
+        {
+          enunciado:
+            "La supervisión se pronunció sobre todas las consultas del cuaderno de incidencias en la mitad del plazo previsto. ¿Gana algo?",
+          resolucion:
+            "Sí, el incentivo por respuesta rápida de la supervisión: si responde en un plazo igual o menor al 50 % del previsto, la bonificación llega hasta el 3 % del monto del contrato original.",
+          baseLegal: [{ norma: "Reglamento", articulo: "162" }],
+        },
+      ],
       baseLegal: [
         { norma: "Ley 32069", articulo: "49" },
         { norma: "Reglamento", articulo: "162" },
@@ -87,6 +110,29 @@ export const OBRAS: Clase[] = [
         "El plazo de ejecución de obra empieza solo cuando la entidad cumple todas las condiciones del artículo 176.",
         "La entrega del terreno es condición en el sistema de solo construcción.",
       ],
+      casuisticas: [
+        {
+          enunciado:
+            "La entidad ya entregó el terreno y la actualización del expediente técnico, pero aún no comunicó quién supervisará la obra. ¿Corre el plazo de ejecución?",
+          resolucion:
+            "No. El plazo de ejecución de la obra empieza solo cuando la entidad cumple todas las condiciones: actualización del expediente técnico, comunicación del supervisor, entrega del adelanto directo solicitado, contrato tripartito de la JPRD si corresponde y, en solo construcción, entrega del terreno.",
+          baseLegal: [{ norma: "Reglamento", articulo: "176" }],
+        },
+        {
+          enunciado:
+            "El contratista solicitó adelanto directo y lo garantizó con fideicomiso. La entidad quiere retener el inicio del plazo hasta entregarlo. ¿Puede?",
+          resolucion:
+            "La entrega del adelanto directo es condición de inicio del plazo, pero esa condición no aplica cuando el adelanto se garantiza mediante fideicomiso.",
+          baseLegal: [{ norma: "Reglamento", articulo: "176" }],
+        },
+        {
+          enunciado:
+            "En una obra por diseño y construcción ya se aprobó el expediente técnico. ¿Cuándo inicia la ejecución del componente obra?",
+          resolucion:
+            "La entidad pone el terreno a disposición del contratista durante la elaboración del diseño, y en un plazo máximo de veinte días computados desde el día siguiente de la aprobación del expediente técnico se inicia la ejecución del componente obra, notificando la aprobación y entregando el terreno.",
+          baseLegal: [{ norma: "Reglamento", articulo: "176" }],
+        },
+      ],
       baseLegal: [
         { norma: "Reglamento", articulo: "106" },
         { norma: "Reglamento", articulo: "176" },
@@ -128,6 +174,29 @@ export const OBRAS: Clase[] = [
         "Busca culminar la obra sin resolver el contrato.",
         "Si el contratista la rechaza, se resuelve el contrato por incumplimiento.",
         "Si la causa es su incumplimiento, pierde mayores gastos generales e indemnizaciones.",
+      ],
+      casuisticas: [
+        {
+          enunciado:
+            "El contratista de una obra incumple de modo que, a juicio de la entidad, ya no podrá terminarla. ¿Qué medida cabe además de resolver el contrato?",
+          resolucion:
+            "La intervención económica de la obra, de oficio o a solicitud de parte: una medida técnica y económica para culminar la obra sin resolver el contrato.",
+          baseLegal: [{ norma: "Reglamento", articulo: "208" }],
+        },
+        {
+          enunciado:
+            "Notificada la intervención económica, el contratista la rechaza. ¿Qué pasa?",
+          resolucion:
+            "El contrato se resuelve por incumplimiento.",
+          baseLegal: [{ norma: "Reglamento", articulo: "208" }],
+        },
+        {
+          enunciado:
+            "La intervención se originó en incumplimientos del contratista. ¿Puede este reclamar mayores gastos generales o indemnización?",
+          resolucion:
+            "No. Cuando la intervención se debe a su incumplimiento, el contratista pierde el derecho a mayores gastos generales, indemnización o similares, sin quedar fuera del contrato ni de sus obligaciones.",
+          baseLegal: [{ norma: "Reglamento", articulo: "208" }],
+        },
       ],
       baseLegal: [{ norma: "Reglamento", articulo: "208" }],
       verificada: true,

@@ -96,6 +96,18 @@ describe("catálogo de cursos", () => {
     expect(todo).toContain("los comités registran sus actas");
   });
 
+  it("toda clase del taller presenta al menos tres casuísticas", () => {
+    const curso = buscarCurso("certificacion-oece")!;
+    for (const c of clasesEnOrden(curso)) {
+      expect(c.contenido.casuisticas?.length ?? 0, c.slug).toBeGreaterThanOrEqual(3);
+      for (const caso of c.contenido.casuisticas ?? []) {
+        expect(caso.enunciado.length, c.slug).toBeGreaterThan(40);
+        expect(caso.resolucion.length, c.slug).toBeGreaterThan(40);
+        expect(caso.baseLegal.length, c.slug).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("el avance ignora slugs que no son del curso", () => {
     const c = buscarCurso("certificacion-oece")!;
     const [primera, segunda] = clasesEnOrden(c);
