@@ -68,11 +68,13 @@ describe("catálogo de cursos", () => {
     });
   }
 
-  it("el taller OECE tiene las 4 secciones y las 18 clases del aula, en su orden", () => {
+  it("el taller OECE tiene 4 secciones y 23 clases (18 del aula + 5 de refuerzo)", () => {
     const c = buscarCurso("certificacion-oece")!;
-    expect(c.secciones.map((s) => s.clases.length)).toEqual([7, 3, 5, 3]);
+    expect(c.secciones.map((s) => s.clases.length)).toEqual([7, 4, 8, 4]);
     expect(clasesEnOrden(c).map((x) => x.modulo)).toEqual([
-      "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "X", "XI", "XII", "XIV", "XV", "XVI", "XVIII", "IX", "XIII", "XVII",
+      "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "X", "XI", "XIX",
+      "XII", "XIV", "XV", "XVI", "XVIII", "XX", "XXI", "XXIII",
+      "IX", "XIII", "XVII", "XXII",
     ]);
     expect(duracionTotal(c)).toBeGreaterThan(0);
   });
@@ -111,7 +113,7 @@ describe("catálogo de cursos", () => {
   it("el avance ignora slugs que no son del curso", () => {
     const c = buscarCurso("certificacion-oece")!;
     const [primera, segunda] = clasesEnOrden(c);
-    expect(avance(c, new Set([primera.slug, "otra-cosa"]))).toEqual({ hechas: 1, total: 18, porcentaje: 6 });
+    expect(avance(c, new Set([primera.slug, "otra-cosa"]))).toEqual({ hechas: 1, total: 23, porcentaje: 4 });
     expect(claseParaSeguir(c, new Set([primera.slug])).slug).toBe(segunda.slug);
     expect(claseParaSeguir(c, new Set(clasesEnOrden(c).map((x) => x.slug))).slug).toBe(primera.slug);
   });

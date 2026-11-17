@@ -277,4 +277,94 @@ export const FASE_SELECCION: Clase[] = [
       verificada: true,
     },
   },
+  {
+    slug: "plazos-buena-pro-seleccion",
+    modulo: "XIX",
+    titulo: "Plazos, consentimiento y pérdida de la buena pro",
+    descripcion:
+      "Los plazos mínimos de cada etapa de la selección, cómo queda firme la buena pro y qué pasa cuando el postor ganador o la entidad incumplen al perfeccionar el contrato.",
+    minutos: 9,
+    contenido: {
+      resumen: [
+        {
+          pregunta: "¿Cuánto dura cada etapa?",
+          parrafos: [
+            "Entre la convocatoria y la presentación de ofertas o los documentos de precalificación no pueden pasar menos " +
+              "de veintidós días hábiles, salvo en las modalidades abreviadas y las que no tienen etapa de consultas y " +
+              "observaciones (Reglamento, Art. 64.1). Las prórrogas de etapas se registran en la Pladicop modificando el " +
+              "cronograma (Art. 64.2).",
+            "Con un anuncio de contratación futura publicado al menos cuarenta días calendario antes de la convocatoria, " +
+              "el plazo puede reducirse conforme a las bases estándar, nunca por debajo de diez días calendario (Art. 64.3).",
+            "Las consultas y observaciones a las bases se presentan en no menos de siete días hábiles desde la convocatoria " +
+              "(tres en abreviadas) (Art. 66.1). Las ofertas se presentan en no menos de siete días hábiles desde la " +
+              "integración de bases (tres en abreviadas); sin etapa de consultas, no menos de seis días hábiles desde la " +
+              "convocatoria, y en comparación de precios, tres (Arts. 66.1 y 68).",
+          ],
+        },
+        {
+          pregunta: "¿Qué pasa si el área usuaria objeta un cambio del requerimiento durante las consultas?",
+          parrafos: [
+            "Si una consulta u observación obliga a precisar el requerimiento, los evaluadores proponen la modificación y " +
+              "piden la no objeción del área usuaria. Si esta objeta de manera sustentada, los evaluadores pueden modificar " +
+              "el requerimiento conforme pide el área usuaria o devolver el expediente a la DEC para que se evalúe la " +
+              "nulidad del procedimiento por no satisfacer la necesidad (Reglamento, Art. 66.5).",
+          ],
+        },
+        {
+          pregunta: "¿Cuándo queda consentida la buena pro?",
+          parrafos: [
+            "Con dos o más ofertas, al día siguiente de vencido el plazo de apelación sin que los postores hayan recurrido. " +
+              "Con una sola oferta, el mismo día de la notificación de su otorgamiento (Reglamento, Art. 82).",
+          ],
+        },
+        {
+          pregunta: "¿Qué pasa si alguien incumple al perfeccionar?",
+          parrafos: [
+            "Si la entidad no perfecciona el contrato en plazo, el postor ganador puede requerirle su cumplimiento dándole " +
+              "cinco días hábiles; vencido ese plazo, el postor queda libre de suscribir (Reglamento, Arts. 91.1 y 91.2).",
+            "Si es el postor quien incumple, pierde automáticamente la buena pro: la DEC requiere al segundo lugar, en un " +
+              "máximo de dos días hábiles desde la finalización del plazo de consentimiento de la pérdida, para que " +
+              "presente sus requisitos (Reglamento, Art. 91.3).",
+          ],
+        },
+      ],
+      puntosClave: [
+        "Convocatoria a ofertas: mínimo 22 días hábiles; con anuncio futuro de 40 días calendario, mínimo 10 días calendario.",
+        "Consultas: mínimo 7 días hábiles (3 en abreviadas). Ofertas: mínimo 7 desde integración (3 en abreviadas).",
+        "Buena pro consentida: al día siguiente de vencer el plazo de apelación sin recurso; con oferta única, el mismo día de la notificación.",
+        "Entidad que no perfecciona: requerimiento de 5 días hábiles y el postor queda libre. Postor que incumple: pierde la buena pro y sale el segundo lugar.",
+      ],
+      casuisticas: [
+        {
+          enunciado:
+            "Una licitación pública publicó su convocatoria habiendo difundido 45 días antes un anuncio de contratación futura. ¿Puede convocar a ofertas con un plazo menor a 22 días hábiles?",
+          resolucion:
+            "Sí: con el anuncio publicado al menos 40 días calendario antes, el plazo puede reducirse conforme a las bases estándar, pero nunca por debajo de 10 días calendario.",
+          baseLegal: [{ norma: "Reglamento", articulo: "64" }],
+        },
+        {
+          enunciado:
+            "En un procedimiento solo se presentó una oferta y la buena pro fue notificada el lunes. ¿Cuándo queda consentida?",
+          resolucion:
+            "El mismo día de la notificación de su otorgamiento; con dos o más ofertas, en cambio, se espera al día siguiente del vencimiento del plazo de apelación sin recurso.",
+          baseLegal: [{ norma: "Reglamento", articulo: "82" }],
+        },
+        {
+          enunciado:
+            "El postor ganador no presenta sus requisitos y pierde la buena pro. ¿Cómo sigue el procedimiento?",
+          resolucion:
+            "La pérdida es automática y la DEC requiere al postor del segundo lugar, en un máximo de dos días hábiles desde la finalización del plazo de consentimiento de la pérdida, para que presente sus requisitos.",
+          baseLegal: [{ norma: "Reglamento", articulo: "91" }],
+        },
+      ],
+      baseLegal: [
+        { norma: "Reglamento", articulo: "64" },
+        { norma: "Reglamento", articulo: "66" },
+        { norma: "Reglamento", articulo: "68" },
+        { norma: "Reglamento", articulo: "82" },
+        { norma: "Reglamento", articulo: "91" },
+      ],
+      verificada: true,
+    },
+  },
 ];

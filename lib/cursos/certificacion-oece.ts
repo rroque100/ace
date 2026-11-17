@@ -9,6 +9,10 @@ import { OBRAS } from "./contenido/obras";
 // Los numerales romanos se conservan porque el alumno los reconoce del examen; el orden de Obras (IX, XIII, XVII) es
 // el del aula y no el numérico, a propósito.
 //
+// Las clases XIX–XXIII son de refuerzo añadidas por ACE tras el análisis de coherencia con los balotarios y el banco
+// revisado (docs/evaluaciones/2026-11-17-coherencia-simulador-curso.md): cubren los bloques que el examen más
+// pregunta y el aula original no desarrolla.
+//
 // Los exámenes no se reimplementan aquí: cada sección termina en el simulador, que ya tiene los balotarios, el
 // cronómetro, la corrección y el historial.
 export const CERTIFICACION_OECE: Curso = {
