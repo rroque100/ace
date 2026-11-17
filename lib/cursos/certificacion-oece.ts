@@ -31,8 +31,8 @@ export const CERTIFICACION_OECE: Curso = {
       clases: ACTOS_PREPARATORIOS,
       puntoControl: {
         titulo: "Practica actos preparatorios",
-        href: "/simulador?vista=practicar",
-        descripcion: "Preguntas del balotario sobre actores, modalidades, PAC, expediente y requerimiento.",
+        href: "/simulador?vista=practicar&tema=actos-preparatorios",
+        descripcion: "Preguntas de los balotarios filtradas por esta sección: actores, modalidades, PAC, expediente y requerimiento.",
       },
     },
     {
@@ -41,8 +41,8 @@ export const CERTIFICACION_OECE: Curso = {
       clases: FASE_SELECCION,
       puntoControl: {
         titulo: "Practica fase de selección",
-        href: "/simulador?vista=practicar",
-        descripcion: "Procedimientos de selección, MDA y recurso de apelación.",
+        href: "/simulador?vista=practicar&tema=fase-seleccion",
+        descripcion: "Preguntas de los balotarios filtradas por esta sección: procedimientos, plazos, buena pro, MDA y apelación.",
       },
     },
     {
@@ -51,8 +51,8 @@ export const CERTIFICACION_OECE: Curso = {
       clases: EJECUCION_CONTRACTUAL,
       puntoControl: {
         titulo: "Practica ejecución contractual",
-        href: "/simulador?vista=practicar",
-        descripcion: "Perfeccionamiento, garantías, modificaciones, resolución, nulidad y controversias.",
+        href: "/simulador?vista=practicar&tema=ejecucion-contractual",
+        descripcion: "Preguntas de los balotarios filtradas por esta sección: perfeccionamiento, garantías, modificaciones, resolución y controversias.",
       },
     },
     {
@@ -61,8 +61,8 @@ export const CERTIFICACION_OECE: Curso = {
       clases: OBRAS,
       puntoControl: {
         titulo: "Practica obras",
-        href: "/simulador?vista=practicar",
-        descripcion: "Incentivos, inicio del plazo de ejecución e intervención económica.",
+        href: "/simulador?vista=practicar&tema=obras",
+        descripcion: "Preguntas de los balotarios filtradas por esta sección: incentivos, inicio del plazo, suspensión e intervención económica.",
       },
     },
   ],
